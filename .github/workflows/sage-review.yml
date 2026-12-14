@@ -28,6 +28,7 @@ jobs:
         run: npm run review:sage:pack
 
       - name: Upload review packet
+        id: upload-packet
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: ngautopilot-sage-review-packet
@@ -38,7 +39,7 @@ jobs:
       - name: Download the packet from this run to verify transport completeness
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: ngautopilot-sage-review-packet
+          artifact-ids: ${{ steps.upload-packet.outputs.artifact-id }}
           path: dist/review/downloaded
 
       - name: Verify every downloaded source byte including hidden instructions and workflows
