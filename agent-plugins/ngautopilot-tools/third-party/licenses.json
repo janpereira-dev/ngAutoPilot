@@ -1,18 +1,26 @@
 [
   {
     "name": "@modelcontextprotocol/core",
-    "version": "2.4.0",
+    "version": "2.6.0",
     "license": "Apache-2.0",
     "files": [
-      "%40modelcontextprotocol%2Fcore%402.4.0/LICENSE"
+      "%40modelcontextprotocol%2Fcore%402.6.0/LICENSE"
     ]
   },
   {
     "name": "@modelcontextprotocol/server",
-    "version": "2.4.0",
+    "version": "2.6.0",
     "license": "Apache-2.0",
     "files": [
-      "%40modelcontextprotocol%2Fserver%402.4.0/LICENSE"
+      "%40modelcontextprotocol%2Fserver%402.6.0/LICENSE"
+    ]
+  },
+  {
+    "name": "@opentelemetry/api",
+    "version": "1.9.1",
+    "license": "Apache-2.0",
+    "files": [
+      "%40opentelemetry%2Fapi%401.9.1/LICENSE"
     ]
   },
   {
