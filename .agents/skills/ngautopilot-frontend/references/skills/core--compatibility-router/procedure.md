@@ -36,11 +36,7 @@ Use this skill when:
 - A shared library may be consumed by multiple Angular versions.
 - The user asks for a migration path or modern Angular implementation.
 
-Always route Angular version decisions through:
-
-```txt
-skills/angular/versioning/angular-version-compatibility-gate/SKILL.md
-```
+Always route Angular version decisions through `angular.versioning.angular-version-compatibility-gate` when that procedure is installed in the active gateway or workspace. If it is unavailable, keep conservative version guidance and report the missing gate.
 
 ## When Not to Use
 
@@ -115,16 +111,12 @@ Angular 22:
   Signal Forms, Angular Aria, resource(), and httpResource() are production-ready according to official Angular v22 sources
   OnPush is the default for new applications and the prior default is named ChangeDetectionStrategy.Eager
   WebMCP remains experimental and must go through a security gate
-  route upgrade work through skills/angular/upgrades/21-to-22/ before applying modernization satellites
+  route upgrade work through the Angular 21 to 22 upgrade orchestrator before applying modernization satellites
 ```
 
 ## Required Angular Version Gate
 
-Before recommending an Angular hop or version-sensitive Angular API, require:
-
-```txt
-skills/angular/versioning/angular-version-compatibility-gate/SKILL.md
-```
+Before recommending an Angular hop or version-sensitive Angular API, require the `angular.versioning.angular-version-compatibility-gate` procedure when installed, or explicitly record that the gate is unavailable.
 
 Use it to determine:
 
@@ -136,7 +128,7 @@ Treat WebMCP and future preview APIs as experimental unless official Angular sou
 
 ## Subagent Review Trigger
 
-When `agents/ngautopilot/subagents/` is available and compatibility risk remains after routing, use the Compatibility Gatekeeper as a focused reviewer. Do not load unrelated subagents or replace the required Angular version gate with a subagent opinion.
+When a local subagent registry is available and compatibility risk remains after routing, use the Compatibility Gatekeeper as a focused reviewer. Do not load unrelated subagents or replace the required Angular version gate with a subagent opinion.
 
 ## Decision Rules
 

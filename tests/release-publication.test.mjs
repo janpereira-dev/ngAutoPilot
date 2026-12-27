@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { packResult, verifyReleaseTag, integrity, publicationDecision, canPromoteLatest } from '../lib/release-publication.mjs';
+import { packResult, verifyReleaseTag, integrity, isAlreadyPublishedConflict, publicationDecision, canPromoteLatest } from '../lib/release-publication.mjs';
 
 test('accepts npm 11 array and npm 12 named pack inventories', () => {
   const value = { name: 'ngautopilot', version: '0.10.0', filename: 'ngautopilot-0.10.0.tgz', files: [] };
@@ -25,6 +25,16 @@ test('retry only accepts identical immutable archive bytes', () => {
   assert.equal(publicationDecision(digest, undefined), 'publish');
   assert.equal(publicationDecision(digest, digest), 'already-published');
   assert.throws(() => publicationDecision(digest, integrity(Buffer.from('changed bytes'))));
+});
+test('recognizes npm duplicate publish conflicts without masking auth or validation errors', () => {
+  for (const output of [
+    'Cannot publish over previously staged version "0.11.1"',
+    'cannot publish over the previously published version',
+    'npm error EPUBLISHCONFLICT',
+  ]) assert.equal(isAlreadyPublishedConflict(output), true, output);
+  for (const output of ['npm error code E409', 'npm error code EOTP', 'npm error code E403', 'EPRIVATE', '']) {
+    assert.equal(isAlreadyPublishedConflict(output), false, output);
+  }
 });
 test('latest promotion never moves backward or guesses prerelease semantics', () => {
   assert.equal(canPromoteLatest('0.10.0', '0.9.0'), true);

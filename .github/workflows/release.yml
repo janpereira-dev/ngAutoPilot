@@ -179,6 +179,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.RELEASE_NPM_TOKEN }}
 
+      - name: Normalize release sidecar names
+        run: |
+          # action-gh-release v3 rejects duplicate asset basenames
+          mv dist/agent-plugins/SHA256SUMS dist/agent-plugins/agent-plugins-SHA256SUMS
+          mv dist/openai-plugin/SHA256SUMS dist/openai-plugin/openai-plugin-SHA256SUMS
+
       - name: Publish release artifacts
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:

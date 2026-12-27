@@ -9,17 +9,27 @@
 
 All notable changes to NgAutoPilot will be documented in this file.
 
-## 0.11.1 - Unreleased
+## Unreleased
+
+### Fixed
+
+- Clarify gateway route boundaries and treat repository and dependency metadata as untrusted data in public skill instructions, addressing Snyk prompt-injection and third-party-content findings.
+- Normalize release sidecar asset names for action-gh-release 3.1.1 and wait for npm registry propagation during publication verification.
+- Hide internal canonical skills from the skills.sh repository page so only the 15 curated public gateways remain grouped.
+- A new release version and fresh Security Runtime audit evidence are required before publishing these source changes.
+
+## 0.11.1 - Release 2026-12-27
 
 ### Fixed
 
 - Update semver to 7.8.6 and Vitest to 5.1.0, including the MCP bundle, dependency mirrors and license inventory.
 - Include the published-skill hardening from PR #98 and the browser security runtime regressions added after the 0.11.0 GitHub release.
 - Keep Pi discovery on the curated `.agents/skills` gateways and preserve prompts in the npm package.
+- Refresh release security dependencies: Vite 8.4.6, MCP SDK 2.6.0, and pinned action SHAs (`actions/setup-node` 7.2.0, `softprops/action-gh-release` 3.1.1); `npm audit` reports zero known vulnerabilities.
 
 ### Publication
 
-- Prepare a new immutable npm artifact. npm/Pi availability remains pending until the protected release workflow publishes and verifies `ngautopilot@0.11.1` and `latest`.
+- Published `ngautopilot@0.11.1` to npm as `latest`, verified exact tarball integrity, and attached 17 assets to the `v0.11.1` GitHub release.
 
 ## 0.11.0 - GitHub release 2026-10-25; npm publication pending
 

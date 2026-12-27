@@ -9,21 +9,21 @@
 
 **Build → validate → approve → merge → release → verify.** A complete source release is not automatic public-directory acceptance or a forced update to every user's installation.
 
-## Current publication candidate — 2026-11-25
+## Current publication status — 2026-12-27
 
-Version **0.11.1** includes the reviewed semver/Vitest updates and subsequent security hardening. Live npm `latest` and the Pi package page still report **0.9.0**. The GitHub 0.11.0 release did not publish that npm version. Publishing a GitHub release alone must not be reported as updating Pi.
+Version **0.11.1** was published to npm as `latest` and to GitHub from tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). npm tarball integrity, the 17 release assets and the internal checksum sidecars were verified. Pending source fixes on main clarify public skill boundaries, normalize release sidecar names, wait for registry propagation and hide internal canonical skills in skills.sh. They require the next release version and fresh Security Runtime audit evidence before publication; no replacement of `v0.11.1` is allowed.
 
 Publish only from the reviewed merged main commit through the existing protected release workflow. It requires `RELEASE_NPM_TOKEN` in `release-security` and the configured exact-commit approval. Do not weaken environment protections or use an unrelated credential. After publication, verify exact npm version, `latest`, tarball integrity and a clean Pi installation; record gallery reindexing separately.
 
 ## Preparation update — 2026-10-25
 
-The next candidate is **0.11.1** because the existing immutable v0.10.0 tag predates the security and installation fixes now on main. The owner explicitly requested preparation while leaving npm publication pending the protected credential. No historical tag/archive is replaced and no missing human approval is inferred.
+The 0.11.1 release included the reviewed semver/Vitest updates and security fixes integrated after 0.11.0; it was published on 2026-12-27. The immutable v0.10.0 tag and its historical assets remain unchanged. No historical tag/archive is replaced and no missing human approval is inferred.
 
 [Dated rollout evidence](rollout-evidence/2026-10-25.json) records the live registry, environment, host attempts, public pages and directory routes. [Historical asset verification](rollout-evidence/historical-0.10.0-assets.json) verifies all 16 remote assets and six checksum-sidecar entries. Support, privacy and terms each returned HTTP 200 with project-specific content. Qwen Code and Qoder now have source-backed native exports and focused conflict/resource regressions; use the [native export contract](adapter-maintenance.md).
 
 Codex CLI 0.162.1 successfully invoked an installed skill for a bounded text-only TypeScript task. Its earlier file-reading attempt was blocked by local execution policy; clean marketplace discovery and repository tool access remain separate checks. Claude Code 2.1.300 and Copilot CLI 1.0.103 returned authentication failures. These are explicit external prerequisites, not successful host tests.
 
-The skills.sh listing exists, but its root entry has stale content and external audit findings. Socket's failed snapshot is dated 2026-07-30 at `b5ce82c8e7d9af8ef000d70d65833f5c320bdc54`; the two flagged maintenance scripts are absent from current source, and the scraper uses a data-only parser and CSV escaping covered by regressions. Snyk still displays Warn with unknown risk. Keep these external states visible until provider re-audit; local checks cannot change them.
+The skills.sh listing was first indexed on 2026-10-25 and retains external audit findings. Socket's failed snapshot is dated 2026-07-30 at `b5ce82c8e7d9af8ef000d70d65833f5c320bdc54`; the two flagged maintenance scripts are absent from current source, and the scraper uses a data-only parser and CSV escaping covered by regressions. Snyk currently reports a critical prompt-injection finding for `ngautopilot-core` and medium third-party-content findings for five Angular gateways. Current source clarifies local route boundaries and treats repository and dependency metadata as untrusted data; `skills.sh.json` hides internal canonical slugs so the repository page presents only the 15 curated public gateways. Provider re-audit remains external and is not claimed until observed.
 
 Public portal preparation is distinct from publication: SkillsLLM requires GitHub sign-in, LobeHub uses an authenticated creator page and Submit Repository, and MCPMarket offers a free review queue. No paid placement is selected. OpenAI/Anthropic publisher declarations, unavailable host logins, directory review and the required independent code-owner review remain pending where no verified completion exists. This work does not close issue 69 automatically.
 
@@ -59,12 +59,13 @@ Pi is an npm-based harness. The internal Python Skill Lab module is not a suppor
 
 ## P0 — Security and the first complete release
 
-- [ ] PR head passes source security scan, npm audit, skill/frontmatter/distribution validation, script/repository/Skill Lab tests, bilingual docs and graphic checks, generation drift, OpenAI archive validation and package E2E.
-- [ ] Inspect the exact-commit Sage packet; record actual external reviewer findings separately. Generation never marks approval.
-- [ ] Obtain the required independent human code-owner approval and pass protected `validate-release` / `validate-skill-lab` checks. The only current code owner is the PR author, who cannot approve their own PR; an authorized independent reviewer must be designated without silently changing ownership. Merge one consolidated PR without bypassing review. [Live rollout tasks](https://github.com/janpereira-dev/ngAutoPilot/issues/69).
-- [ ] Release owner configures **RELEASE_NPM_TOKEN in release-security**. On 2026-10-01 the environment's secret-name API returned none; the repository still had `NPM_TOKEN`. Do not copy credentials into files or fall back to the broader token. Rotate/revoke that historical token after activating the protected route. [Trusted publishing](https://docs.npmjs.com/trusted-publishers/) is the preferred later migration once the package owner configures its OIDC binding; this release does not assume it exists.
-- [ ] Create annotated tag `v0.11.1` from the reviewed merged main commit and publish the GitHub release. Its event now triggers npm and all archive builders, subject to protected environment approval. Manual retry must select the same tag.
-- [ ] Approve the exact-commit release-security deployment after inspecting its packet. Recheck npm version, latest and tarball integrity, GitHub assets/checksums and Actions conclusion.
+- [x] PR #106 passed source security scan, npm audit, skill/frontmatter/distribution validation, script/repository/Skill Lab tests, bilingual docs and graphic checks, generation drift, OpenAI archive validation and package E2E on main.
+- [x] The exact-commit Sage packet for `8fd7794387bc347210f65a62c6a9405a73dd5c5f` passed the release workflow; generation did not mark approval.
+- [ ] Independent human code-owner review evidence remains unrecorded for PR #106; the repository owner merged and published it. Do not infer missing approval; record future reviews explicitly. [Live rollout tasks](https://github.com/janpereira-dev/ngAutoPilot/issues/69).
+- [x] `RELEASE_NPM_TOKEN` was configured in `release-security` on 2026-12-27. The historical repository `NPM_TOKEN` still exists and should be rotated or revoked by the owner rather than copied. [Trusted publishing](https://docs.npmjs.com/trusted-publishers/) remains a separate future migration.
+- [x] Annotated tag `v0.11.1` and the matching GitHub release were created from reviewed main commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`.
+- [x] The protected deployment was approved and `ngautopilot@0.11.1` published as npm `latest`; 17 GitHub assets and checksum sidecars were verified.
+- [ ] For the next release, bump the version after merge, obtain fresh Security Runtime audit evidence for changed security guides, rerun the protected workflow, publish the new tag/release and verify npm/GitHub assets and provider re-audit.
 
 Retries accept an existing npm version only when its integrity equals the prepared archive. Different bytes fail; `latest` must not move backward. Historical npm versions and user customizations are never replaced. [npm publication rules](https://docs.npmjs.com/cli/v11/commands/npm-publish/) require a new version for changed bytes. Consumers update their chosen host/package explicitly; indexers may lag.
 
