@@ -35,7 +35,7 @@ Some canonical procedures mention upstream repository paths such as `catalog.jso
 
 ## Progressive disclosure
 
-- Start with `references/index.md`; it links to the exact local `references/skills/<id>/procedure.md` needed.
+- Start with `references/index.md`; it links to the exact local `references/skills/<slug>.md` file needed.
 - Those procedures are full copies of the canonical source, not pointers to another repository.
 - Activate only the single appropriate procedure or Angular major hop; never load all referenced files into context.
 - If the route requires a specialist, consult the local subagent registry or prompt files only when the receiving workspace or this bundle provides them.

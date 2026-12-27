@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { syncNpxSkills, validateNpxSkills } from '../../lib/npx-skills.mjs';
+import { NPX_PUBLIC_DIRECTORY_BUDGET, syncNpxSkills, validateNpxSkills } from '../../lib/npx-skills.mjs';
 
 const ROOT = path.resolve(path.join(import.meta.dirname, '..', '..'));
 const PUBLIC_ROOT = path.join(ROOT, '.agents', 'skills');
@@ -91,16 +91,18 @@ test('gateway bundles preserve canonical procedure bodies without exposing neste
     'ngautopilot-angular-13-15',
     'references',
     'skills',
-    'angular--upgrade--hops--angular-14-to-15',
-    'procedure.md',
+    'angular--upgrade--hops--angular-14-to-15.md',
   );
   assert.equal(fs.existsSync(bundled), true);
   assert.equal(fs.readFileSync(bundled, 'utf8'), fs.readFileSync(source, 'utf8'));
 
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'catalog.json'), 'utf8'));
-  const fullReferences = fs.readdirSync(path.join(PUBLIC_ROOT, 'ngautopilot-full', 'references', 'skills'))
-    .filter((name) => fs.existsSync(path.join(PUBLIC_ROOT, 'ngautopilot-full', 'references', 'skills', name, 'procedure.md')));
-  assert.equal(fullReferences.length, catalog.skills.length);
+  const fullSkills = path.join(PUBLIC_ROOT, 'ngautopilot-full', 'references', 'skills');
+  for (const skill of catalog.skills) {
+    const flat = path.join(fullSkills, `${skill.id.replaceAll('.', '--')}.md`);
+    assert.equal(fs.existsSync(flat), true, `missing flat canonical procedure: ${skill.id}`);
+  }
+  assert.equal(fs.existsSync(path.join(fullSkills, 'angular--versioning--angular-node-typescript-rxjs-matrix--references--angular-versions.md')), true);
 });
 
 test('bundled design procedures preserve local access to referenced documentation', () => {
@@ -113,10 +115,10 @@ test('bundled design procedures preserve local access to referenced documentatio
       .replace(/<!-- docs:navigation:start -->[\s\S]*?<!-- docs:navigation:end -->\s*/, ''));
 
     const skill = path.join(location, 'references', 'skills',
-      'frontend--design--design-quality-orchestrator', 'procedure.md');
+      'frontend--design--design-quality-orchestrator.md');
     const content = fs.readFileSync(skill, 'utf8');
-    assert.match(content, /\]\(\.\.\/\.\.\/docs\/design-excellence-guide\.md\)/);
-    assert.equal(fs.existsSync(path.resolve(path.dirname(skill), '../../docs/design-excellence-guide.md')), true);
+    assert.match(content, /\]\(\.\.\/docs\/design-excellence-guide\.md\)/);
+    assert.equal(fs.existsSync(path.resolve(path.dirname(skill), '../docs/design-excellence-guide.md')), true);
   }
 });
 
@@ -135,6 +137,19 @@ test('installed bundle Markdown has no dangling local links or second-installer 
         assert.ok(fs.existsSync(target), `${file}: missing local reference: ${reference}`);
       }
     }
+  }
+});
+
+test('public gateway directories stay inside the Codex traversal budget', () => {
+  const countDirectories = (directory) => 1 + fs.readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isDirectory()).length;
+  const count = countDirectories(PUBLIC_ROOT);
+  assert.ok(count <= NPX_PUBLIC_DIRECTORY_BUDGET, `public directory count ${count} exceeds budget ${NPX_PUBLIC_DIRECTORY_BUDGET}`);
+  assert.ok(count < 200, `expected flattened gateway tree under 200 directories, found ${count}`);
+  for (const id of EXPECTED) {
+    const skillsDir = path.join(PUBLIC_ROOT, id, 'references', 'skills');
+    assert.equal(fs.readdirSync(skillsDir, { withFileTypes: true }).some((entry) => entry.isDirectory()), false,
+      `${id}: references/skills must contain flat files only`);
   }
 });
 

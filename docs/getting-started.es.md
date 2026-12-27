@@ -28,7 +28,7 @@ El paquete incluye **procedimientos locales completos** en `references/skills/`,
 
 ## 2. Comprueba la instalación y ejecuta una tarea
 
-Verifica que `npx skills list` muestra el paquete elegido. Pide al agente que abra `references/index.md` y lea la `procedure.md` pertinente. Encontrar los archivos no demuestra por sí solo que el agente los active; pídele que indique qué procedimiento ha seleccionado.
+Verifica que `npx skills list` muestra el paquete elegido. Pide al agente que abra `references/index.md` y lea el procedimiento local seleccionado en `references/skills/`. Encontrar los archivos no demuestra por sí solo que el agente los active; pídele que indique qué procedimiento ha seleccionado.
 
 ## 3. Pide una tarea acotada
 

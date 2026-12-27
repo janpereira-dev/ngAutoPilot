@@ -16,6 +16,7 @@ Este archivo documenta los cambios destacados de NgAutoPilot.
 - Aclara los límites de rutas de los gateways y trata metadatos de repositorio y dependencias como datos no confiables en las instrucciones públicas de skills, atendiendo hallazgos de prompt injection y exposición de terceros de Snyk.
 - Normaliza los nombres de sidecars del release para action-gh-release 3.1.1 y espera la propagación del registro npm durante la verificación de publicación.
 - Oculta las skills canónicas internas en la página del repositorio en skills.sh para que solo queden agrupados los 15 gateways públicos curados.
+- Aplana los procedimientos generados de `npx skills` a `references/skills/<slug>.md` con recursos laterales planos y un presupuesto de 500 directorios, reduciendo `.agents/skills` de 1.299 a 54 directorios para el descubrimiento de Codex.
 
 ### Publicación
 

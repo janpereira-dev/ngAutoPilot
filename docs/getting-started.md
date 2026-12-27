@@ -28,7 +28,7 @@ The installed gateway includes **complete local procedures** under `references/s
 
 ## 2. Confirm installation, then run a task
 
-Check that `npx skills list` shows the chosen bundle. Ask the agent to open its `references/index.md` and read the specific local `procedure.md`. Files installed on disk do not prove the host activated the skill; verify by asking the agent which procedure it selected.
+Check that `npx skills list` shows the chosen bundle. Ask the agent to open its `references/index.md` and read the selected local procedure file under `references/skills/`. Files installed on disk do not prove the host activated the skill; verify by asking the agent which procedure it selected.
 
 ## 3. Ask a bounded question
 

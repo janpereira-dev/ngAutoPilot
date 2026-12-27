@@ -57,8 +57,8 @@ for (const [id, { controls, cases, outcomes }] of Object.entries(contracts)) {
   test(`${id} ships the canonical procedure through Angular, full, and Claude bundles`, () => {
     const source = fs.readFileSync(new URL(`../skills/angular/security/${id}/SKILL.md`, import.meta.url), 'utf8');
     for (const file of [
-      `.agents/skills/ngautopilot-angular/references/skills/angular--security--${id}/procedure.md`,
-      `.agents/skills/ngautopilot-full/references/skills/angular--security--${id}/procedure.md`,
+      `.agents/skills/ngautopilot-angular/references/skills/angular--security--${id}.md`,
+      `.agents/skills/ngautopilot-full/references/skills/angular--security--${id}.md`,
       `plugins/ngautopilot-angular/skills/angular--security--${id}/SKILL.md`,
     ]) {
       assert.equal(fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), source, `stale procedure: ${file}`);

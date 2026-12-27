@@ -16,6 +16,7 @@ All notable changes to NgAutoPilot will be documented in this file.
 - Clarify gateway route boundaries and treat repository and dependency metadata as untrusted data in public skill instructions, addressing Snyk prompt-injection and third-party-content findings.
 - Normalize release sidecar asset names for action-gh-release 3.1.1 and wait for npm registry propagation during publication verification.
 - Hide internal canonical skills from the skills.sh repository page so only the 15 curated public gateways remain grouped.
+- Flatten generated `npx skills` procedures to `references/skills/<slug>.md` with flat sidecar resources and a 500-directory budget, reducing `.agents/skills` from 1,299 to 54 directories for Codex discovery.
 
 ### Publication
 
