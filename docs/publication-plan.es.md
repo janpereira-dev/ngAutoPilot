@@ -5,21 +5,21 @@
 
 <!-- docs:navigation:end -->
 
-## Candidata actual de publicación — 2026-11-25
+## Estado actual de publicación — 2026-12-27
 
-La versión **0.11.1** incluye las actualizaciones revisadas de semver/Vitest y el refuerzo de seguridad posterior. npm `latest` y la ficha de Pi siguen mostrando **0.9.0**. La release GitHub 0.11.0 no publicó esa versión en npm. Crear una release GitHub no demuestra que Pi se haya actualizado.
+La versión **0.11.1** se publicó en npm como `latest` y en GitHub desde el tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). Se verificaron la integridad del tarball npm, los 17 assets del release y los sidecars internos de checksums. Los cambios pendientes en main aclaran límites de skills públicas, normalizan sidecars del release, esperan la propagación del registro y ocultan slugs canónicos internos en skills.sh. Requieren la siguiente versión de release y evidencia fresca de auditoría Security Runtime antes de publicar; no se puede reemplazar `v0.11.1`.
 
 Publica únicamente desde el commit revisado e integrado en main mediante el workflow protegido existente. Requiere `RELEASE_NPM_TOKEN` en `release-security` y la aprobación configurada del commit exacto. No reduzcas las protecciones del entorno ni uses otra credencial. Después verifica la versión npm exacta, `latest`, la integridad del tarball y una instalación limpia de Pi; registra la reindexación de la galería por separado.
 
 ## Preparación actualizada — 2026-10-25
 
-La siguiente candidata es **0.11.1**: el tag inmutable v0.10.0 es anterior a las correcciones de seguridad e instalación integradas en main. El titular ha pedido preparar la entrega y dejar la publicación npm pendiente de la credencial protegida. Se conservan los tags y archivos históricos y no se deducen aprobaciones humanas inexistentes.
+El release 0.11.1 incluyó las actualizaciones revisadas de semver/Vitest y las correcciones de seguridad integradas después de 0.11.0; se publicó el 2026-12-27. El tag inmutable v0.10.0 y sus assets históricos permanecen sin cambios. No se reemplazan tags ni archivos históricos y no se deducen aprobaciones humanas inexistentes.
 
 La [evidencia fechada](rollout-evidence/2026-10-25.json) recoge el registro npm, el entorno protegido, los intentos de los clientes, las páginas públicas y los directorios. La [verificación histórica](rollout-evidence/historical-0.10.0-assets.json) valida los 16 archivos remotos y las seis entradas de las listas de checksums. Soporte, privacidad y términos responden HTTP 200 con contenido específico del proyecto. Qwen Code y Qoder ya disponen de exportaciones nativas y pruebas de recursos y conflictos; consulta el [contrato de exportación](adapter-maintenance.es.md).
 
 Codex CLI 0.162.1 invocó una skill instalada y resolvió un caso textual de TypeScript. El intento anterior de leer archivos fue bloqueado por la política local; quedan separados el descubrimiento limpio del marketplace y el acceso al repositorio mediante herramientas. Claude Code 2.1.300 y Copilot CLI 1.0.103 devolvieron errores de autenticación. Esos bloqueos no cuentan como pruebas de ejecución superadas.
 
-El listado skills.sh existe, pero su entrada raíz muestra contenido antiguo y avisos externos. El fallo de Socket corresponde al 2026-07-30 y al commit `b5ce82c8e7d9af8ef000d70d65833f5c320bdc54`: los dos scripts señalados no existen en la fuente actual; el scraper usa un parser de datos y escapado CSV con regresiones. Snyk conserva Warn con riesgo desconocido. Estos estados siguen visibles hasta una reevaluación del proveedor.
+El listado skills.sh se indexó por primera vez el 2026-10-25 y conserva avisos externos de auditoría. El fallo de Socket corresponde al 2026-07-30 y al commit `b5ce82c8e7d9af8ef000d70d65833f5c320bdc54`: los dos scripts señalados no existen en la fuente actual; el scraper usa un parser de datos y escapado CSV con regresiones. Snyk reporta actualmente un hallazgo crítico de prompt injection para `ngautopilot-core` y hallazgos medios de exposición de terceros para cinco gateways de Angular. La fuente actual aclara los límites de rutas locales y trata metadatos de repositorio y dependencias como datos no confiables; `skills.sh.json` oculta slugs canónicos internos para que la página del repositorio presente solo los 15 gateways públicos curados. La reevaluación del proveedor es externa y no se afirma hasta observarla.
 
 Preparar un portal y publicar son estados distintos: SkillsLLM requiere acceso con GitHub; LobeHub utiliza la página de creador autenticada y Submit Repository; MCPMarket ofrece una cola gratuita. No se ha seleccionado promoción de pago. Siguen pendientes las declaraciones del publicador, las sesiones no disponibles, la aceptación externa y la revisión independiente del propietario del código donde no exista evidencia. El issue 69 no se cierra automáticamente con esta preparación.
 
@@ -59,12 +59,13 @@ Pi es un harness basado en npm. El módulo Python interno de Skill Lab no es un 
 
 ## P0 — Seguridad y primer release completo
 
-- [ ] El HEAD de la PR supera seguridad fuente, npm audit, validadores de skills/frontmatter/distribución, pruebas de scripts/repositorio/Skill Lab, documentos bilingües, gráficos, deriva de generación, ZIP OpenAI y E2E del paquete.
-- [ ] Revisar el expediente Sage del commit exacto y registrar aparte los resultados externos reales. Generarlo nunca equivale a aprobar.
-- [ ] Obtener aprobación humana independiente de code owner y checks protegidos `validate-release` / `validate-skill-lab`. El único code owner actual es el autor y no puede aprobar su propia PR: hay que designar un revisor autorizado sin cambiar silenciosamente la propiedad. Integrar una PR sin eludir revisión. [Tareas activas](https://github.com/janpereira-dev/ngAutoPilot/issues/69).
-- [ ] El propietario configura **RELEASE_NPM_TOKEN en release-security**. El 2026-10-01 la API de nombres no mostró secretos del entorno y el repositorio conservaba `NPM_TOKEN`. No copiar credenciales a archivos ni usar automáticamente ese token más amplio. Rotarlo/revocarlo cuando esté activa la ruta protegida. [Publicación confiable OIDC](https://docs.npmjs.com/trusted-publishers/) es la migración preferida posterior, previa configuración del propietario; no se presume existente.
-- [ ] Crear tag anotado `v0.11.1` desde el main integrado y revisado; publicar el release GitHub. El evento dispara npm y todos los archivos, condicionado a aprobación protegida. Reintentar manualmente desde el mismo tag.
-- [ ] Aprobar el deployment release-security después de revisar su expediente. Verificar versión/latest/integridad npm, adjuntos/checksums GitHub y resultado de Actions.
+- [x] La PR #106 superó seguridad fuente, npm audit, validadores de skills/frontmatter/distribución, pruebas de scripts/repositorio/Skill Lab, documentos bilingües, gráficos, deriva de generación, ZIP OpenAI y E2E del paquete en main.
+- [x] El expediente Sage del commit exacto `8fd7794387bc347210f65a62c6a9405a73dd5c5f` pasó el workflow de release; generarlo no equivalió a aprobar.
+- [ ] La evidencia de revisión humana independiente de code owner sigue sin registrar para la PR #106; el propietario del repositorio la integró y publicó. No se infiere aprobación ausente; registrar revisiones futuras explícitamente. [Tareas activas](https://github.com/janpereira-dev/ngAutoPilot/issues/69).
+- [x] `RELEASE_NPM_TOKEN` se configuró en `release-security` el 2026-12-27. El `NPM_TOKEN` histórico del repositorio sigue existiendo y el propietario debe rotarlo o revocarlo en lugar de copiarlo. [Publicación confiable OIDC](https://docs.npmjs.com/trusted-publishers/) sigue siendo una migración futura separada.
+- [x] Se crearon el tag anotado `v0.11.1` y la release GitHub correspondiente desde el commit revisado `8fd7794387bc347210f65a62c6a9405a73dd5c5f`.
+- [x] Se aprobó el deployment protegido y `ngautopilot@0.11.1` se publicó como `latest` en npm; se verificaron 17 assets de GitHub y los sidecars de checksums.
+- [ ] Para el siguiente release, incrementar versión tras el merge, obtener evidencia fresca de auditoría Security Runtime para las guías de seguridad modificadas, repetir el workflow protegido, publicar el nuevo tag/release y verificar assets npm/GitHub y la reevaluación del proveedor.
 
 Un reintento acepta una versión npm existente solo con bytes idénticos. Bytes diferentes fallan y latest no puede retroceder. No se reemplazan versiones históricas ni personalizaciones. [Las reglas npm](https://docs.npmjs.com/cli/v11/commands/npm-publish/) exigen otra versión si cambia el contenido. Cada consumidor actualiza explícitamente; los indexadores pueden tardar.
 

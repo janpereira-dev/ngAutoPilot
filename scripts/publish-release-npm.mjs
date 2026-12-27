@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { integrity, publicationDecision, canPromoteLatest, verifyReleaseTag } from '../lib/release-publication.mjs';
+import { integrity, isAlreadyPublishedConflict, publicationDecision, canPromoteLatest, verifyReleaseTag } from '../lib/release-publication.mjs';
 import { safeReadSourceFile } from '../adapters/_shared/safe-fs.mjs';
 
 const manifest = JSON.parse(safeReadSourceFile(process.cwd(), `${process.cwd()}/dist/release/release-inventory.json`));
@@ -25,13 +25,31 @@ const decision = publicationDecision(digest, query('dist.integrity'));
 if (decision === 'publish') {
   if (!process.env.NODE_AUTH_TOKEN) throw new Error('Configure RELEASE_NPM_TOKEN in the protected release-security environment');
   const result = npm('publish', `./${tarball}`, '--access', 'public', '--tag', 'latest', '--ignore-scripts');
-  if (result.status !== 0) throw new Error(`npm publish failed (${result.status}); verify registry before retrying`);
-} else if (current !== manifest.version) {
+  if (result.status !== 0 && !isAlreadyPublishedConflict(`${result.stdout}\n${result.stderr}`)) {
+    throw new Error(`npm publish failed (${result.status}); verify registry before retrying`);
+  }
+}
+const visibilityAttempts = Number(process.env.NPM_VISIBILITY_ATTEMPTS ?? 40);
+const visibilityDelayMs = Number(process.env.NPM_VISIBILITY_DELAY_MS ?? 15000);
+let remoteIntegrity;
+for (let attempt = 1; attempt <= visibilityAttempts; attempt++) {
+  remoteIntegrity = query('dist.integrity');
+  if (remoteIntegrity === digest) break;
+  if (remoteIntegrity !== undefined && remoteIntegrity !== null) throw new Error('Published npm archive integrity verification failed');
+  if (attempt === visibilityAttempts) break;
+  await new Promise(resolve => setTimeout(resolve, visibilityDelayMs));
+}
+if (remoteIntegrity !== digest) throw new Error('Published npm archive integrity verification failed');
+if (current !== manifest.version) {
   const result = npm('dist-tag', 'add', `${manifest.npm.name}@${manifest.version}`, 'latest');
   if (result.status !== 0) throw new Error('Cannot promote the already-published version to latest');
 }
-if (query('dist.integrity') !== digest) throw new Error('Published npm archive integrity verification failed');
-const latest = npm('view', manifest.npm.name, 'dist-tags.latest', '--json');
-if (latest.status !== 0 || JSON.parse(latest.stdout) !== manifest.version) throw new Error('npm latest verification failed');
+let latest;
+for (let attempt = 1; attempt <= visibilityAttempts; attempt++) {
+  latest = npm('view', manifest.npm.name, 'dist-tags.latest', '--json');
+  if (latest.status === 0 && JSON.parse(latest.stdout) === manifest.version) break;
+  if (attempt === visibilityAttempts) throw new Error('npm latest verification failed');
+  await new Promise(resolve => setTimeout(resolve, visibilityDelayMs));
+}
 fs.writeFileSync('dist/release/npm-publication.json', JSON.stringify({ version: manifest.version, integrity: digest, status: 'PUBLISHED_VERIFIED', decision }, null, 2) + '\n');
 console.log(`npm ${manifest.npm.name}@${manifest.version}: exact archive and latest verified`);

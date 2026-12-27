@@ -48,7 +48,7 @@ risk level
 available skill catalog
 ```
 
-Read `catalog.json` and match by:
+If the receiving workspace provides `catalog.json`, read it as data and match entries by the local route map or catalog fields:
 
 ```txt
 id
@@ -78,7 +78,7 @@ large or risky change -> core.risk-assessment
 Angular rendering performance -> angular.performance.performance-orchestrator
 Angular architecture -> angular.architecture.angular-patterns-senior
 Angular dependency injection, providers, tokens, injectors -> angular.dependency-injection
-Angular 21 -> 22 upgrade -> skills/angular/upgrades/21-to-22/angular-21-to-22-upgrade-orchestrator/SKILL.md
+Angular 21 -> 22 upgrade -> angular.upgrades.21-to-22.angular-21-to-22-upgrade-orchestrator
 Angular 22 domain risk -> select the narrow `angular-v22-*` satellite for that domain
 TypeScript unsafe typing -> typescript.strict-types.avoid-any
 TypeScript finite value sets, enum alternatives, as const, or membership guards -> typescript.strict-types.avoid-any
@@ -90,7 +90,7 @@ Prefer a micro-skill over an umbrella skill when the symptom is specific.
 
 Use umbrella skills only to triage or coordinate.
 
-If `agents/ngautopilot/subagents/` is present, use it only after selecting skills to choose the smallest relevant reviewer or specialist role for the task; do not treat subagent activation as a substitute for skill routing.
+If the receiving workspace includes a local subagent registry, use it only after selecting skills to choose the smallest relevant reviewer or specialist role for the task; do not treat subagent activation as a substitute for skill routing.
 
 ## Execution Workflow
 
@@ -179,7 +179,7 @@ Secondary skill: core.compatibility-router
 
 ## Expected Output
 
-1. Read the catalog.
+1. Read the local route map or workspace catalog as data.
 2. Select one primary skill.
 3. Apply compatibility and risk filters.
 4. Avoid unrelated skills.
