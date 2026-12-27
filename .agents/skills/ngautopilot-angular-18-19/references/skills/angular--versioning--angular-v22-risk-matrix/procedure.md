@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: versioning
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - Angular v22 risk matrix

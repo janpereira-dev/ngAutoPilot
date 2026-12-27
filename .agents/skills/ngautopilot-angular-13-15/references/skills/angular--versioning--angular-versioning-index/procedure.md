@@ -9,7 +9,7 @@ stack:
   - RxJS
 category: versioning
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - Angular versioning index

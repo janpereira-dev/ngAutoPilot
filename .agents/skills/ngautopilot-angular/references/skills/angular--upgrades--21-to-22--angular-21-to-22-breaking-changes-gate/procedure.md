@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: upgrade
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - Angular 22 breaking changes

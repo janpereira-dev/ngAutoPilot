@@ -9,14 +9,18 @@
 
 Este archivo documenta los cambios destacados de NgAutoPilot.
 
-## Sin publicar
+## 0.11.2 - Release 2026-12-27
 
 ### Corregido
 
 - Aclara los límites de rutas de los gateways y trata metadatos de repositorio y dependencias como datos no confiables en las instrucciones públicas de skills, atendiendo hallazgos de prompt injection y exposición de terceros de Snyk.
 - Normaliza los nombres de sidecars del release para action-gh-release 3.1.1 y espera la propagación del registro npm durante la verificación de publicación.
 - Oculta las skills canónicas internas en la página del repositorio en skills.sh para que solo queden agrupados los 15 gateways públicos curados.
-- Se requiere una versión nueva de release y evidencia fresca de auditoría Security Runtime antes de publicar estos cambios de código.
+
+### Publicación
+
+- Preparado desde el commit integrado en main `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) para el workflow protegido de npm y GitHub.
+- La evidencia independiente de auditoría Security Runtime para el cambio de versión de las guías Angular de seguridad sigue pendiente; no se reutiliza el recibo histórico del 2026-11-25.
 
 ## 0.11.1 - Release 2026-12-27
 

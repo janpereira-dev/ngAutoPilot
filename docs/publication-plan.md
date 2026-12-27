@@ -1,4 +1,4 @@
-# Release and distribution plan: 0.11.1
+# Release and distribution plan: 0.11.2
 
 <!-- docs:navigation:start -->
 [Español](publication-plan.es.md) · [Map](README.md) · [Home](../README.md)
@@ -11,13 +11,15 @@
 
 ## Current publication status — 2026-12-27
 
-Version **0.11.1** was published to npm as `latest` and to GitHub from tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). npm tarball integrity, the 17 release assets and the internal checksum sidecars were verified. Pending source fixes on main clarify public skill boundaries, normalize release sidecar names, wait for registry propagation and hide internal canonical skills in skills.sh. They require the next release version and fresh Security Runtime audit evidence before publication; no replacement of `v0.11.1` is allowed.
+Version **0.11.1** was published to npm as `latest` and to GitHub from tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). npm tarball integrity, the 17 release assets and the internal checksum sidecars were verified.
+
+Version **0.11.2** is prepared from merged main commit `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) with public skill boundary hardening, release sidecar normalization, registry propagation handling and curated skills.sh grouping. Publication uses the same protected workflow and exact-commit approval. Security Runtime independent audit evidence for the version-only Angular security guide change remains pending; the historical 2026-11-25 receipt cannot be reused.
 
 Publish only from the reviewed merged main commit through the existing protected release workflow. It requires `RELEASE_NPM_TOKEN` in `release-security` and the configured exact-commit approval. Do not weaken environment protections or use an unrelated credential. After publication, verify exact npm version, `latest`, tarball integrity and a clean Pi installation; record gallery reindexing separately.
 
-## Preparation update — 2026-10-25
+## Preparation update — 2026-10-25 / 2026-12-27
 
-The 0.11.1 release included the reviewed semver/Vitest updates and security fixes integrated after 0.11.0; it was published on 2026-12-27. The immutable v0.10.0 tag and its historical assets remain unchanged. No historical tag/archive is replaced and no missing human approval is inferred.
+The 0.11.2 candidate includes the fixes integrated in PR #113; the immutable v0.10.0 and v0.11.1 tags and their historical assets remain unchanged. No historical tag/archive is replaced and no missing human approval is inferred.
 
 [Dated rollout evidence](rollout-evidence/2026-10-25.json) records the live registry, environment, host attempts, public pages and directory routes. [Historical asset verification](rollout-evidence/historical-0.10.0-assets.json) verifies all 16 remote assets and six checksum-sidecar entries. Support, privacy and terms each returned HTTP 200 with project-specific content. Qwen Code and Qoder now have source-backed native exports and focused conflict/resource regressions; use the [native export contract](adapter-maintenance.md).
 
@@ -65,7 +67,7 @@ Pi is an npm-based harness. The internal Python Skill Lab module is not a suppor
 - [x] `RELEASE_NPM_TOKEN` was configured in `release-security` on 2026-12-27. The historical repository `NPM_TOKEN` still exists and should be rotated or revoked by the owner rather than copied. [Trusted publishing](https://docs.npmjs.com/trusted-publishers/) remains a separate future migration.
 - [x] Annotated tag `v0.11.1` and the matching GitHub release were created from reviewed main commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`.
 - [x] The protected deployment was approved and `ngautopilot@0.11.1` published as npm `latest`; 17 GitHub assets and checksum sidecars were verified.
-- [ ] For the next release, bump the version after merge, obtain fresh Security Runtime audit evidence for changed security guides, rerun the protected workflow, publish the new tag/release and verify npm/GitHub assets and provider re-audit.
+- [ ] For `0.11.2`, merge the version bump, create tag `v0.11.2`, publish the GitHub release, approve the deployment and verify npm/GitHub assets and provider re-audit. Fresh Security Runtime audit evidence for the version-only guide bump remains pending.
 
 Retries accept an existing npm version only when its integrity equals the prepared archive. Different bytes fail; `latest` must not move backward. Historical npm versions and user customizations are never replaced. [npm publication rules](https://docs.npmjs.com/cli/v11/commands/npm-publish/) require a new version for changed bytes. Consumers update their chosen host/package explicitly; indexers may lag.
 
@@ -85,9 +87,9 @@ No publisher identity, policy attestation, commerce declaration or country selec
 
 ## P3 — OpenClaw, Hermes, Pi and OpenCode
 
-- **ClawHub:** export reviewed skills to flat portable directories with unique owned slugs. Its workflow scans immediate skill folders; our nested source tree must not be submitted blindly. Review permissions/metadata and publisher login; dry-run `clawhub skill publish <skill-folder> --slug <owned-slug> --name <title> --version 0.11.1 --dry-run`, then publish only reviewed selections and inspect version/scan/moderation. [Official quickstart](https://docs.openclaw.ai/clawhub/quickstart). This is skill publication, not an OpenClaw executable plugin, which has additional compatibility fields. No registry token is currently configured or used here.
+- **ClawHub:** export reviewed skills to flat portable directories with unique owned slugs. Its workflow scans immediate skill folders; our nested source tree must not be submitted blindly. Review permissions/metadata and publisher login; dry-run `clawhub skill publish <skill-folder> --slug <owned-slug> --name <title> --version 0.11.2 --dry-run`, then publish only reviewed selections and inspect version/scan/moderation. [Official quickstart](https://docs.openclaw.ai/clawhub/quickstart). This is skill publication, not an OpenClaw executable plugin, which has additional compatibility fields. No registry token is currently configured or used here.
 - **Hermes:** use its source-backed native export in a trusted project, then capture list and real invocation evidence. [Skills usage](https://hermes-agent.nousresearch.com/docs/guides/work-with-skills). Built-in/official hub inclusion is an upstream acceptance process, not something a local export can grant.
-- **Pi:** `pi install npm:ngautopilot@0.11.1`, inspect `pi list` and invoke a skill after trust review. Existing `pi.skills`, prompts and `pi-package` keyword enable package discovery eligibility; [gallery visibility still needs checking](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md).
+- **Pi:** `pi install npm:ngautopilot@0.11.2`, inspect `pi list` and invoke a skill after trust review. Existing `pi.skills`, prompts and `pi-package` keyword enable package discovery eligibility; [gallery visibility still needs checking](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md).
 - **OpenCode:** export to its documented native layout, inspect discovery and invoke one skill. Keep the existing adapter distinct from any other product named OpenCodex; verify identity before adding a separate target.
 
 Copilot, Cursor, Gemini and generic exports already have file-layout regressions; their runtime discovery/invocation remains a separate task, not a universal support badge.

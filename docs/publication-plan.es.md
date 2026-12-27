@@ -1,4 +1,4 @@
-# Plan de release y distribución: 0.11.1
+# Plan de release y distribución: 0.11.2
 
 <!-- docs:navigation:start -->
 [English](publication-plan.md) · [Mapa](README.es.md) · [Inicio](../README.es.md)
@@ -7,13 +7,15 @@
 
 ## Estado actual de publicación — 2026-12-27
 
-La versión **0.11.1** se publicó en npm como `latest` y en GitHub desde el tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). Se verificaron la integridad del tarball npm, los 17 assets del release y los sidecars internos de checksums. Los cambios pendientes en main aclaran límites de skills públicas, normalizan sidecars del release, esperan la propagación del registro y ocultan slugs canónicos internos en skills.sh. Requieren la siguiente versión de release y evidencia fresca de auditoría Security Runtime antes de publicar; no se puede reemplazar `v0.11.1`.
+La versión **0.11.1** se publicó en npm como `latest` y en GitHub desde el tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). Se verificaron la integridad del tarball npm, los 17 assets del release y los sidecars internos de checksums.
+
+La versión **0.11.2** está preparada desde el commit integrado en main `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) con el refuerzo de límites de skills públicas, normalización de sidecars del release, manejo de propagación del registro y agrupación curada en skills.sh. La publicación usa el mismo workflow protegido y aprobación del commit exacto. La evidencia independiente de auditoría Security Runtime para el cambio de versión de las guías Angular de seguridad sigue pendiente; no se puede reutilizar el recibo histórico del 2026-11-25.
 
 Publica únicamente desde el commit revisado e integrado en main mediante el workflow protegido existente. Requiere `RELEASE_NPM_TOKEN` en `release-security` y la aprobación configurada del commit exacto. No reduzcas las protecciones del entorno ni uses otra credencial. Después verifica la versión npm exacta, `latest`, la integridad del tarball y una instalación limpia de Pi; registra la reindexación de la galería por separado.
 
-## Preparación actualizada — 2026-10-25
+## Preparación actualizada — 2026-10-25 / 2026-12-27
 
-El release 0.11.1 incluyó las actualizaciones revisadas de semver/Vitest y las correcciones de seguridad integradas después de 0.11.0; se publicó el 2026-12-27. El tag inmutable v0.10.0 y sus assets históricos permanecen sin cambios. No se reemplazan tags ni archivos históricos y no se deducen aprobaciones humanas inexistentes.
+La candidata 0.11.2 incluye las correcciones integradas en la PR #113; los tags inmutables v0.10.0 y v0.11.1 con sus assets históricos permanecen sin cambios. No se reemplazan tags ni archivos históricos y no se deducen aprobaciones humanas inexistentes.
 
 La [evidencia fechada](rollout-evidence/2026-10-25.json) recoge el registro npm, el entorno protegido, los intentos de los clientes, las páginas públicas y los directorios. La [verificación histórica](rollout-evidence/historical-0.10.0-assets.json) valida los 16 archivos remotos y las seis entradas de las listas de checksums. Soporte, privacidad y términos responden HTTP 200 con contenido específico del proyecto. Qwen Code y Qoder ya disponen de exportaciones nativas y pruebas de recursos y conflictos; consulta el [contrato de exportación](adapter-maintenance.es.md).
 
@@ -65,7 +67,7 @@ Pi es un harness basado en npm. El módulo Python interno de Skill Lab no es un 
 - [x] `RELEASE_NPM_TOKEN` se configuró en `release-security` el 2026-12-27. El `NPM_TOKEN` histórico del repositorio sigue existiendo y el propietario debe rotarlo o revocarlo en lugar de copiarlo. [Publicación confiable OIDC](https://docs.npmjs.com/trusted-publishers/) sigue siendo una migración futura separada.
 - [x] Se crearon el tag anotado `v0.11.1` y la release GitHub correspondiente desde el commit revisado `8fd7794387bc347210f65a62c6a9405a73dd5c5f`.
 - [x] Se aprobó el deployment protegido y `ngautopilot@0.11.1` se publicó como `latest` en npm; se verificaron 17 assets de GitHub y los sidecars de checksums.
-- [ ] Para el siguiente release, incrementar versión tras el merge, obtener evidencia fresca de auditoría Security Runtime para las guías de seguridad modificadas, repetir el workflow protegido, publicar el nuevo tag/release y verificar assets npm/GitHub y la reevaluación del proveedor.
+- [ ] Para `0.11.2`, integrar el bump de versión, crear el tag `v0.11.2`, publicar la release GitHub, aprobar el deployment y verificar assets npm/GitHub y la reevaluación del proveedor. La evidencia fresca de auditoría Security Runtime por el cambio de versión de guías sigue pendiente.
 
 Un reintento acepta una versión npm existente solo con bytes idénticos. Bytes diferentes fallan y latest no puede retroceder. No se reemplazan versiones históricas ni personalizaciones. [Las reglas npm](https://docs.npmjs.com/cli/v11/commands/npm-publish/) exigen otra versión si cambia el contenido. Cada consumidor actualiza explícitamente; los indexadores pueden tardar.
 
@@ -85,9 +87,9 @@ No se inventan identidad, declaraciones legales, comercio ni países. El SVG y l
 
 ## P3 — OpenClaw, Hermes, Pi y OpenCode
 
-- **ClawHub:** exportar skills revisadas a carpetas planas con slugs únicos propios. Su workflow recorre carpetas inmediatas; no enviar ciegamente nuestro árbol anidado. Revisar permisos/metadatos e identidad; simular `clawhub skill publish <skill-folder> --slug <owned-slug> --name <title> --version 0.11.1 --dry-run`, publicar solo selecciones revisadas y comprobar versión, scanner y moderación. [Quickstart](https://docs.openclaw.ai/clawhub/quickstart). Publicar skills no es publicar un plugin ejecutable OpenClaw, que requiere otros metadatos. Aquí no se configura ni utiliza token de ese registro.
+- **ClawHub:** exportar skills revisadas a carpetas planas con slugs únicos propios. Su workflow recorre carpetas inmediatas; no enviar ciegamente nuestro árbol anidado. Revisar permisos/metadatos e identidad; simular `clawhub skill publish <skill-folder> --slug <owned-slug> --name <title> --version 0.11.2 --dry-run`, publicar solo selecciones revisadas y comprobar versión, scanner y moderación. [Quickstart](https://docs.openclaw.ai/clawhub/quickstart). Publicar skills no es publicar un plugin ejecutable OpenClaw, que requiere otros metadatos. Aquí no se configura ni utiliza token de ese registro.
 - **Hermes:** exportación nativa en proyecto confiable y evidencia de listado/invocación. [Uso oficial](https://hermes-agent.nousresearch.com/docs/guides/work-with-skills). Incluirla como built-in u oficial requiere aceptación upstream.
-- **Pi:** `pi install npm:ngautopilot@0.11.1`, `pi list` e invocación tras revisar confianza. `pi.skills`, prompts y keyword `pi-package` ya habilitan elegibilidad; [hay que verificar visibilidad en la galería](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md).
+- **Pi:** `pi install npm:ngautopilot@0.11.2`, `pi list` e invocación tras revisar confianza. `pi.skills`, prompts y keyword `pi-package` ya habilitan elegibilidad; [hay que verificar visibilidad en la galería](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md).
 - **OpenCode:** exportar al layout documentado, comprobar descubrimiento e invocar. No confundirlo con otro producto OpenCodex sin verificar identidad.
 
 Copilot, Cursor, Gemini y el adaptador genérico tienen regresiones de archivos; la ejecución real sigue siendo una tarea independiente, no un sello universal.

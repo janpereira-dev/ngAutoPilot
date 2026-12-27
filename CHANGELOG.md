@@ -9,14 +9,18 @@
 
 All notable changes to NgAutoPilot will be documented in this file.
 
-## Unreleased
+## 0.11.2 - Release 2026-12-27
 
 ### Fixed
 
 - Clarify gateway route boundaries and treat repository and dependency metadata as untrusted data in public skill instructions, addressing Snyk prompt-injection and third-party-content findings.
 - Normalize release sidecar asset names for action-gh-release 3.1.1 and wait for npm registry propagation during publication verification.
 - Hide internal canonical skills from the skills.sh repository page so only the 15 curated public gateways remain grouped.
-- A new release version and fresh Security Runtime audit evidence are required before publishing these source changes.
+
+### Publication
+
+- Prepared from merged main commit `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) for the protected npm and GitHub release workflow.
+- Security Runtime independent audit evidence for the version-only Angular security guide bump remains pending; the historical 2026-11-25 receipt is not reused.
 
 ## 0.11.1 - Release 2026-12-27
 

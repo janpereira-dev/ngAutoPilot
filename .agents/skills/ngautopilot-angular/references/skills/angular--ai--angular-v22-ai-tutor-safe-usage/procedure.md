@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: ai
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - ai_tutor

@@ -8,7 +8,7 @@ stack:
   - Design Systems
 category: design-system
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - design tokens

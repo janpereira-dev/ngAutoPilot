@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: technical-debt
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - debt ledger
