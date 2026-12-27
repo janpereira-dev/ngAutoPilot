@@ -20,7 +20,7 @@ Este archivo documenta los cambios destacados de NgAutoPilot.
 ### Publicación
 
 - Preparado desde el commit integrado en main `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) para el workflow protegido de npm y GitHub.
-- La evidencia independiente de auditoría Security Runtime para el cambio de versión de las guías Angular de seguridad sigue pendiente; no se reutiliza el recibo histórico del 2026-11-25.
+- Se añade evidencia fresca de CI Security Runtime del commit `13a54bba3cf37d25808404575df089d3ee51f22b` con una interpretación independiente de Codex CLI de los 25 escenarios en `skill-lab/security-runtime/evidence/2026-12-27/`; no se reutiliza el recibo histórico del 2026-11-25.
 
 ## 0.11.1 - Release 2026-12-27
 

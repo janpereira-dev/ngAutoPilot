@@ -13,7 +13,7 @@
 
 Version **0.11.1** was published to npm as `latest` and to GitHub from tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). npm tarball integrity, the 17 release assets and the internal checksum sidecars were verified.
 
-Version **0.11.2** is prepared from merged main commit `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) with public skill boundary hardening, release sidecar normalization, registry propagation handling and curated skills.sh grouping. Publication uses the same protected workflow and exact-commit approval. Security Runtime independent audit evidence for the version-only Angular security guide change remains pending; the historical 2026-11-25 receipt cannot be reused.
+Version **0.11.2** is prepared from merged main commit `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) with public skill boundary hardening, release sidecar normalization, registry propagation handling and curated skills.sh grouping. Publication uses the same protected workflow and exact-commit approval. Fresh Security Runtime CI evidence and an independent Codex CLI interpretation for commit `13a54bba3cf37d25808404575df089d3ee51f22b` are recorded under `skill-lab/security-runtime/evidence/2026-12-27/`; the historical 2026-11-25 receipt is not reused.
 
 Publish only from the reviewed merged main commit through the existing protected release workflow. It requires `RELEASE_NPM_TOKEN` in `release-security` and the configured exact-commit approval. Do not weaken environment protections or use an unrelated credential. After publication, verify exact npm version, `latest`, tarball integrity and a clean Pi installation; record gallery reindexing separately.
 
@@ -67,7 +67,7 @@ Pi is an npm-based harness. The internal Python Skill Lab module is not a suppor
 - [x] `RELEASE_NPM_TOKEN` was configured in `release-security` on 2026-12-27. The historical repository `NPM_TOKEN` still exists and should be rotated or revoked by the owner rather than copied. [Trusted publishing](https://docs.npmjs.com/trusted-publishers/) remains a separate future migration.
 - [x] Annotated tag `v0.11.1` and the matching GitHub release were created from reviewed main commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`.
 - [x] The protected deployment was approved and `ngautopilot@0.11.1` published as npm `latest`; 17 GitHub assets and checksum sidecars were verified.
-- [ ] For `0.11.2`, merge the version bump, create tag `v0.11.2`, publish the GitHub release, approve the deployment and verify npm/GitHub assets and provider re-audit. Fresh Security Runtime audit evidence for the version-only guide bump remains pending.
+- [ ] For `0.11.2`, merge the version bump, create tag `v0.11.2`, publish the GitHub release, approve the deployment and verify npm/GitHub assets and provider re-audit. Fresh Security Runtime audit evidence is recorded under `evidence/2026-12-27/`.
 
 Retries accept an existing npm version only when its integrity equals the prepared archive. Different bytes fail; `latest` must not move backward. Historical npm versions and user customizations are never replaced. [npm publication rules](https://docs.npmjs.com/cli/v11/commands/npm-publish/) require a new version for changed bytes. Consumers update their chosen host/package explicitly; indexers may lag.
 

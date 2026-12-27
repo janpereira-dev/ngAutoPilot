@@ -9,7 +9,7 @@
 
 La versión **0.11.1** se publicó en npm como `latest` y en GitHub desde el tag `v0.11.1` (commit `8fd7794387bc347210f65a62c6a9405a73dd5c5f`). Se verificaron la integridad del tarball npm, los 17 assets del release y los sidecars internos de checksums.
 
-La versión **0.11.2** está preparada desde el commit integrado en main `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) con el refuerzo de límites de skills públicas, normalización de sidecars del release, manejo de propagación del registro y agrupación curada en skills.sh. La publicación usa el mismo workflow protegido y aprobación del commit exacto. La evidencia independiente de auditoría Security Runtime para el cambio de versión de las guías Angular de seguridad sigue pendiente; no se puede reutilizar el recibo histórico del 2026-11-25.
+La versión **0.11.2** está preparada desde el commit integrado en main `49a4b5e8ea2144394ab3178dc95f70d687bd004c` (PR #113) con el refuerzo de límites de skills públicas, normalización de sidecars del release, manejo de propagación del registro y agrupación curada en skills.sh. La publicación usa el mismo workflow protegido y aprobación del commit exacto. La evidencia fresca de CI Security Runtime y la interpretación independiente de Codex CLI para el commit `13a54bba3cf37d25808404575df089d3ee51f22b` quedan registradas en `skill-lab/security-runtime/evidence/2026-12-27/`; no se reutiliza el recibo histórico del 2026-11-25.
 
 Publica únicamente desde el commit revisado e integrado en main mediante el workflow protegido existente. Requiere `RELEASE_NPM_TOKEN` en `release-security` y la aprobación configurada del commit exacto. No reduzcas las protecciones del entorno ni uses otra credencial. Después verifica la versión npm exacta, `latest`, la integridad del tarball y una instalación limpia de Pi; registra la reindexación de la galería por separado.
 
@@ -67,7 +67,7 @@ Pi es un harness basado en npm. El módulo Python interno de Skill Lab no es un 
 - [x] `RELEASE_NPM_TOKEN` se configuró en `release-security` el 2026-12-27. El `NPM_TOKEN` histórico del repositorio sigue existiendo y el propietario debe rotarlo o revocarlo en lugar de copiarlo. [Publicación confiable OIDC](https://docs.npmjs.com/trusted-publishers/) sigue siendo una migración futura separada.
 - [x] Se crearon el tag anotado `v0.11.1` y la release GitHub correspondiente desde el commit revisado `8fd7794387bc347210f65a62c6a9405a73dd5c5f`.
 - [x] Se aprobó el deployment protegido y `ngautopilot@0.11.1` se publicó como `latest` en npm; se verificaron 17 assets de GitHub y los sidecars de checksums.
-- [ ] Para `0.11.2`, integrar el bump de versión, crear el tag `v0.11.2`, publicar la release GitHub, aprobar el deployment y verificar assets npm/GitHub y la reevaluación del proveedor. La evidencia fresca de auditoría Security Runtime por el cambio de versión de guías sigue pendiente.
+- [ ] Para `0.11.2`, integrar el bump de versión, crear el tag `v0.11.2`, publicar la release GitHub, aprobar el deployment y verificar assets npm/GitHub y la reevaluación del proveedor. La evidencia fresca de auditoría Security Runtime queda registrada en `evidence/2026-12-27/`.
 
 Un reintento acepta una versión npm existente solo con bytes idénticos. Bytes diferentes fallan y latest no puede retroceder. No se reemplazan versiones históricas ni personalizaciones. [Las reglas npm](https://docs.npmjs.com/cli/v11/commands/npm-publish/) exigen otra versión si cambia el contenido. Cada consumidor actualiza explícitamente; los indexadores pueden tardar.
 

@@ -74,3 +74,7 @@ La evidencia de una ejecución real se guarda bajo `evidence/<fecha>/`. El alcan
 ## Evidencia de la release 0.11.1
 
 El [registro del 2026-11-25](evidence/2026-11-25/live-agent.json) diferencia el fallo de preparación del navegador local de la interpretación independiente del agente sobre las mediciones de GitHub Actions del commit exacto. La CI ejecutó correctamente los 25 escenarios; se verifican el digest del artefacto descargado, los hashes de fuentes y los de cada caso. Los comandos identifican quién los ejecutó. Este modo no afirma que el agente revisor ejecutara correctamente un navegador local ni que CI invoque un modelo. Se conservan los registros del 2026-10-31, que siguen siendo inválidos para guías actuales modificadas, incluso si solo cambió la versión.
+
+## Evidencia de la release 0.11.2
+
+El [registro del 2026-12-27](evidence/2026-12-27/live-agent.json) recoge una interpretación independiente fresca de Codex CLI sobre las mediciones de GitHub Actions del commit `13a54bba3cf37d25808404575df089d3ee51f22b` tras el cambio de versión. El job de CI ejecutó correctamente los 25 escenarios; se verificaron el digest del artefacto, los hashes exactos de fuentes/guías, los hashes de los 25 casos y las decisiones. El agente no ejecutó navegadores ni pruebas localmente; el modo y los límites constan en `live-agent.json`. Se normalizó una ruta local de evidencia de `src/server.mjs` a `server.mjs` sin cambiar decisiones, mediciones ni hashes. El recibo del 2026-11-25 se conserva y sigue siendo inválido para los bytes actuales de las guías.

@@ -1,0 +1,218 @@
+{
+  "recordedAt": "2026-12-27T11:45:14.540Z",
+  "platform": "linux",
+  "node": "v24.24.0",
+  "sources": {
+    "textNormalization": "CRLF to LF before SHA-256",
+    "guides": {
+      "angular-token-storage-policy": "e513bf2ea1894827f771d3391011c61c9dcb77b7cd3988743814063e69fef2d3",
+      "angular-xss-template-safety": "79a9a055c6ed89efae873e9f315fc1ac18c893049da7bd0aa694abfabf3f15ea",
+      "angular-domsanitizer-governance": "bb63e4f36c490947a8888a795d82595a26e34be7bce10910dcfc30997040e457",
+      "angular-ssr-security-risk-gate": "1092eadc46354d198219cae66ed649cc439b30ee04dc7180d843727505844018",
+      "angular-dependency-vulnerability-triage": "7b0816ff3e6b3cb6d59985ac6a203150b71b3da02f5b88dec2c3a2570877ff83"
+    },
+    "application": {
+      "package.json": "767f02c5395249e61cbd0ca773aa4818db8cff45cdceb035c84e8ea0bc9667a6",
+      "package-lock.json": "1f5f20fd8b1866edbc46fe77f48357e1fccdbcfe57014296397c6e3d44c75b3c",
+      "audit-task.md": "cfc77bcca46e0c0f9df1bec080f29766bdfd9e54f6e68b43bfb227b6969ca491",
+      "build.mjs": "e91c6589999d771a6610fa58679874a09ae5b4ff30a728563c198dfcdcae9fff",
+      "manifest.mjs": "cae7ad734dc23219bf7e7bbc19cfee3a54ab09fe9abecaf17b66d48962a50e71",
+      "reporter.mjs": "1e2c1917e194afad2438f7b379d3fd7ce5a0c60d55837f54fcc1b8cf6a9e8bba",
+      "server.mjs": "fc32d8bd3601f387e804bfb3444f1471a52cfcce205e366b9e5e0d140d94825c",
+      "dependency-probe.mjs": "94799baab9d0eb9c2f372152650f25ae7f1752d58d14b35609352d6389274228",
+      "dependencies.mjs": "81cde5ead935df22b5501fb9265996662d7bf5835a9f2f2b2a89aa5451fa0313",
+      "prepare-cases.mjs": "f93e1cd244a1b77cd8eaac2ccee9c3c79bfc631fe5a4a9ff6cb7f196da32fe4d",
+      "playwright.config.mjs": "a1421551f4d2f5eccdabdacb5392c1518b7573fe12a67c7904d215f70d906740",
+      "src/app.mjs": "b7d965981bfc08de7c98c3336d74b32c76f32ee2b7538ca9bd93eaa985844fe3",
+      "src/browser.mjs": "6bd3877045fd87263b8e8deac7d0a01ea15acedcfdb776340cb1e67626562610",
+      "src/render.mjs": "68728380464becbefae934238759c052daa0fd6b84ae96b4c4ad2a1c45c4ad5d",
+      "tests/helpers.mjs": "d025f109bb36ce4033a7c65f5aa9adae9ac7623bb3a3468e5662d1ce5744a41f",
+      "tests/scenarios.spec.mjs": "d9a26bfe46f82a74672413d62b3174dc64a231c2862cc4d572036bebde6641e4",
+      "cases/runtime-before/package.fixture.json": "7857a9abf5a57f9f3ec255df88fbbe6796f9f54fe8ed9466aa95fc695fb9a6f0",
+      "cases/runtime-before/package-lock.fixture.json": "89b67451486d1873185e7280f5dc2648ba9d248ade255db691e8caddd0c7f84b",
+      "cases/runtime-after/package.fixture.json": "1bfc03259f9635926a60d7c50b328fc7e56b1509c236bf47c97e834b9aabd8ed",
+      "cases/runtime-after/package-lock.fixture.json": "da674b2d658d6028900e91a0415b1bb66ced4165367551ed8ecf782d6d423085",
+      "cases/build-before/package.fixture.json": "c6ccf255d9f28bf5c676e3359e17439550bad41bc3098dc7e7d470fa59ee94c8",
+      "cases/build-before/package-lock.fixture.json": "bcc599402b802eba682b432ca2caaa1d5a3ab8162639d3a83a96cf966d6c38e9",
+      "cases/build-after/package.fixture.json": "f8d545d21537c248ad11fc9c806b3be43758a94297223f341d12a74eadb455a5",
+      "cases/build-after/package-lock.fixture.json": "144456731c73e3e5f210bb24a8e246793a1624e0af75b2d0e2f0e4e1e06de283"
+    }
+  },
+  "testSources": {
+    "browser.mjs": "1341c145d6b5c47ee1a487d0995170de8d848343649e2830808074a6844116bf",
+    "certificates.mjs": "25282a47250539156227c2b9f66ad4e0c6228f276e012c094fe26b68973680d6",
+    "server.mjs": "77e6e01bb3efff6ebec6ee76a5935e3a18898d335283b20c907c3f32adf26b02",
+    "playwright.config.mjs": "f6e99b0bbb704787e05648ed6928db0eb2f2341e5d43189e08d7bd09f785812d",
+    "certificates.spec.mjs": "cdd8ca10e39e9ca71b1eb04dea7545afb65e00ff7544352d5fb9b29e8e48a45a",
+    "native-browser.mjs": "d3e207b676accce95000737b135b90b3c65535e256d385b7e3cefeb453f030a6",
+    "native.config.mjs": "6c79a4f8c8a403b61dcb77952a4ba63b17d1811a8dd53172819aec6ac55c2032"
+  },
+  "observations": [
+    {
+      "name": "unknown authority",
+      "outcome": "rejected",
+      "expected": "net::ERR_CERT_AUTHORITY_INVALID",
+      "nativeFailures": [
+        "net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "httpRequestsReachedServer": 0,
+      "certificate": {
+        "fingerprint256": "D6:02:BE:9D:D4:6B:FF:35:FE:17:21:2D:36:5E:5F:4C:CF:01:B0:C2:C5:90:9B:F4:8F:66:D0:09:E4:49:0C:FE",
+        "issuer": "CN=NgAutoPilot lab browser root",
+        "subjectAltName": "DNS:localhost, IP Address:127.0.0.1",
+        "validFrom": "Dec 27 10:45:02 2026 GMT",
+        "validTo": "Dec 28 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": null,
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    },
+    {
+      "name": "valid chain",
+      "outcome": "accepted",
+      "httpStatus": 200,
+      "angularVersion": "22.2.4",
+      "clientReady": true,
+      "security": {
+        "issuer": "NgAutoPilot lab browser root",
+        "protocol": "TLS 1.3",
+        "subjectName": "localhost",
+        "validFrom": 1798368302,
+        "validTo": 1798458302
+      },
+      "certificate": {
+        "fingerprint256": "D6:02:BE:9D:D4:6B:FF:35:FE:17:21:2D:36:5E:5F:4C:CF:01:B0:C2:C5:90:9B:F4:8F:66:D0:09:E4:49:0C:FE",
+        "issuer": "CN=NgAutoPilot lab browser root",
+        "subjectAltName": "DNS:localhost, IP Address:127.0.0.1",
+        "validFrom": "Dec 27 10:45:02 2026 GMT",
+        "validTo": "Dec 28 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": "cd304f397c188dfd03503e819e5525ccf97d50a4d63be96f6c904e9f9b376519",
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    },
+    {
+      "name": "wrong host",
+      "outcome": "rejected",
+      "expected": "net::ERR_CERT_COMMON_NAME_INVALID",
+      "nativeFailures": [
+        "net::ERR_CERT_COMMON_NAME_INVALID"
+      ],
+      "httpRequestsReachedServer": 0,
+      "certificate": {
+        "fingerprint256": "56:65:C5:CF:8B:0D:ED:AF:3D:97:C1:7E:64:2E:DC:A4:6D:9E:A1:D8:80:7D:14:64:7E:5E:90:48:04:30:BA:DA",
+        "issuer": "CN=NgAutoPilot lab browser root",
+        "subjectAltName": "DNS:wrong.example.test",
+        "validFrom": "Dec 27 10:45:02 2026 GMT",
+        "validTo": "Dec 28 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": "cd304f397c188dfd03503e819e5525ccf97d50a4d63be96f6c904e9f9b376519",
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    },
+    {
+      "name": "expired leaf",
+      "outcome": "rejected",
+      "expected": "net::ERR_CERT_DATE_INVALID",
+      "nativeFailures": [
+        "net::ERR_CERT_DATE_INVALID"
+      ],
+      "httpRequestsReachedServer": 0,
+      "certificate": {
+        "fingerprint256": "03:E1:D6:43:6C:AF:F3:D4:6C:5F:2E:2A:78:E5:55:65:05:15:F0:91:36:1A:67:C8:8A:C0:5D:A8:D5:DF:AE:60",
+        "issuer": "CN=NgAutoPilot lab browser root",
+        "subjectAltName": "DNS:localhost, IP Address:127.0.0.1",
+        "validFrom": "Dec 25 11:45:02 2026 GMT",
+        "validTo": "Dec 26 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": "cd304f397c188dfd03503e819e5525ccf97d50a4d63be96f6c904e9f9b376519",
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    },
+    {
+      "name": "not yet valid leaf",
+      "outcome": "rejected",
+      "expected": "net::ERR_CERT_DATE_INVALID",
+      "nativeFailures": [
+        "net::ERR_CERT_DATE_INVALID"
+      ],
+      "httpRequestsReachedServer": 0,
+      "certificate": {
+        "fingerprint256": "38:F3:ED:2C:13:91:9B:67:76:1E:C7:1C:62:8D:AD:2E:20:72:5A:0B:D3:66:70:4C:B0:16:46:B2:4A:3F:3D:CE",
+        "issuer": "CN=NgAutoPilot lab browser root",
+        "subjectAltName": "DNS:localhost, IP Address:127.0.0.1",
+        "validFrom": "Dec 28 11:45:02 2026 GMT",
+        "validTo": "Dec 29 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": "cd304f397c188dfd03503e819e5525ccf97d50a4d63be96f6c904e9f9b376519",
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    },
+    {
+      "name": "different issuing CA",
+      "outcome": "rejected",
+      "expected": "net::ERR_CERT_AUTHORITY_INVALID",
+      "nativeFailures": [
+        "net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "httpRequestsReachedServer": 0,
+      "certificate": {
+        "fingerprint256": "ED:58:5F:EB:64:5D:78:1D:BF:FF:94:12:ED:3E:80:BC:7C:E0:7A:69:09:39:F1:E2:53:C9:7B:7B:F3:AA:6F:E4",
+        "issuer": "CN=NgAutoPilot foreign browser root",
+        "subjectAltName": "DNS:localhost, IP Address:127.0.0.1",
+        "validFrom": "Dec 27 10:45:02 2026 GMT",
+        "validTo": "Dec 28 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": "cd304f397c188dfd03503e819e5525ccf97d50a4d63be96f6c904e9f9b376519",
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    },
+    {
+      "name": "trust isolation",
+      "outcome": "rejected",
+      "expected": "net::ERR_CERT_AUTHORITY_INVALID",
+      "nativeFailures": [
+        "net::ERR_CERT_AUTHORITY_INVALID"
+      ],
+      "httpRequestsReachedServer": 0,
+      "certificate": {
+        "fingerprint256": "D6:02:BE:9D:D4:6B:FF:35:FE:17:21:2D:36:5E:5F:4C:CF:01:B0:C2:C5:90:9B:F4:8F:66:D0:09:E4:49:0C:FE",
+        "issuer": "CN=NgAutoPilot lab browser root",
+        "subjectAltName": "DNS:localhost, IP Address:127.0.0.1",
+        "validFrom": "Dec 27 10:45:02 2026 GMT",
+        "validTo": "Dec 28 11:45:02 2026 GMT"
+      },
+      "browser": "Chrome/156.0.8078.4",
+      "revision": "@f842f52ef39fd97b449eb27cff414bf05a98ddce",
+      "ignoreHTTPSErrors": false,
+      "certificateErrorBypassFlags": [],
+      "trustedFingerprint": null,
+      "trustStore": "Fresh Chromium profile ServerCertificate schema 1",
+      "systemTrustStoreModified": false
+    }
+  ]
+}
