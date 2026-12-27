@@ -74,3 +74,7 @@ Saved live-run evidence belongs under `evidence/<date>/`. This is a bounded audi
 ## Release 0.11.1 evidence
 
 The [2026-11-25 receipt](evidence/2026-11-25/live-agent.json) distinguishes a failed local browser setup from an independent agent interpretation of the exact-commit GitHub Actions measurements. The CI run executed all 25 scenarios successfully; its downloaded artifact digest, source hashes and per-case hashes are verified. Command records identify the executor. This mode does not claim the reviewing agent successfully executed a local browser or that CI invokes a model. Historical 2026-10-31 receipts are retained and remain invalid for changed current guide bytes, including version-only changes.
+
+## Release 0.11.2 evidence
+
+The [2026-12-27 receipt](evidence/2026-12-27/live-agent.json) records a fresh independent Codex CLI interpretation of GitHub Actions measurements for commit `13a54bba3cf37d25808404575df089d3ee51f22b` after the release-version bump. The CI job executed all 25 scenarios successfully; the artifact digest, exact source/guide hashes, all case hashes and decisions were verified. The agent did not run browsers or tests locally; the mode and limits are recorded in `live-agent.json`. One local source evidence path was normalized from `src/server.mjs` to `server.mjs` without changing decisions, measurements or hashes. The 2026-11-25 receipt remains retained and invalid for current guide bytes.

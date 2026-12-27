@@ -14,7 +14,7 @@ test('generated drift detects tracked changes and omitted files restored by rege
   const commit = () => git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
     '-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'test: generated fixture');
   const check = () => spawnSync(process.execPath, [script, '.agents/skills'], { cwd: root, encoding: 'utf8' });
-  const relative = '.agents/skills/example/references/procedure.md';
+  const relative = '.agents/skills/example/references/skills/example.md';
   const file = path.join(root, relative);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, '# Complete procedure\n');
@@ -38,5 +38,5 @@ test('generated drift detects tracked changes and omitted files restored by rege
   assert.equal(git('diff', '--exit-code', '--', '.agents/skills'), '', 'old drift command misses this case');
   const recreated = check();
   assert.equal(recreated.status, 1, 'regenerated but uncommitted resources must fail');
-  assert.match(recreated.stderr, /\?\? .*procedure\.md/);
+  assert.match(recreated.stderr, /\?\? .*example\.md/);
 });

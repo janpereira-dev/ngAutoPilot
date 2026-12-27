@@ -8,7 +8,7 @@ stack:
   - Product Design
 category: usability
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - usability review

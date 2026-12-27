@@ -16,6 +16,7 @@ test('updates versioned assets without rewriting changelog history', () => {
     write(directory, 'package-lock.json', JSON.stringify({ version: '0.5.1', packages: { '': { version: '0.5.1' }, 'node_modules/example': { version: '0.5.1' } } }, null, 2));
     write(directory, 'catalog.json', '{"version":"0.5.1"}\n');
     write(directory, 'skills/example/SKILL.md', 'version: 0.5.1\n');
+    write(directory, 'skills/example/references/matrix.md', 'Node ^20.5.1 and release 0.5.1.\n');
     write(directory, 'packs/example.json', '{"version":"0.5.1"}\n');
     write(directory, 'agent-plugins/example/plugin.json', '{"version":"0.5.1"}\n');
     write(directory, 'mcp/server-entry.mjs', "const version = '0.5.1';\n");
@@ -35,6 +36,7 @@ test('updates versioned assets without rewriting changelog history', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.match(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'), /0\.5\.2/);
     assert.match(fs.readFileSync(path.join(directory, 'skills/example/SKILL.md'), 'utf8'), /0\.5\.2/);
+    assert.equal(fs.readFileSync(path.join(directory, 'skills/example/references/matrix.md'), 'utf8'), 'Node ^20.5.1 and release 0.5.2.\n');
     assert.match(fs.readFileSync(path.join(directory, 'packs/example.json'), 'utf8'), /0\.5\.2/);
     assert.match(fs.readFileSync(path.join(directory, 'agent-plugins/example/plugin.json'), 'utf8'), /0\.5\.2/);
     assert.match(fs.readFileSync(path.join(directory, 'mcp/server-entry.mjs'), 'utf8'), /0\.5\.2/);

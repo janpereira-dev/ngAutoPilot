@@ -6,7 +6,7 @@ stack:
   - Angular
 category: performance
 status: stable
-version: 0.11.1
+version: 0.11.2
 owner: NgAutoPilot
 triggers:
   - core web vitals

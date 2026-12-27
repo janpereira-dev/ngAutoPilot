@@ -45,10 +45,18 @@ test('R1: npx and portable bundles exclude private resources while retaining pub
   syncNpxSkills({ root });
   const portable = path.join(root, 'portable');
   renderPortableSkill({ sourceDir, targetDir: portable, skill });
-  for (const target of [portable, ...NPX_PUBLIC_SKILL_IDS.map(id => path.join(root, '.agents/skills', id, 'references/skills/example--safe'))]) {
-    for (const name of privateNames) assert.equal(fs.existsSync(path.join(target, name)), false, name);
-    assert.equal(fs.readFileSync(path.join(target, '.env.example'), 'utf8'), 'PUBLIC_FIXTURE');
-    assert.deepEqual(fs.readFileSync(path.join(target, 'assets/example.bin')), binary);
+  for (const name of privateNames) assert.equal(fs.existsSync(path.join(portable, name)), false, name);
+  assert.equal(fs.readFileSync(path.join(portable, '.env.example'), 'utf8'), 'PUBLIC_FIXTURE');
+  assert.deepEqual(fs.readFileSync(path.join(portable, 'assets/example.bin')), binary);
+  for (const id of NPX_PUBLIC_SKILL_IDS) {
+    const target = path.join(root, '.agents/skills', id, 'references/skills');
+    assert.equal(fs.existsSync(path.join(target, 'example--safe.md')), true);
+    for (const name of privateNames) {
+      assert.equal(fs.existsSync(path.join(target, `example--safe--${name.replaceAll('/', '--')}`)), false, name);
+    }
+    assert.equal(fs.readFileSync(path.join(target, 'example--safe--.env.example'), 'utf8'), 'PUBLIC_FIXTURE');
+    assert.deepEqual(fs.readFileSync(path.join(target, 'example--safe--assets--example.bin')), binary);
+    assert.equal(fs.readdirSync(target, { withFileTypes: true }).some((entry) => entry.isDirectory()), false);
   }
 });
 

@@ -89,7 +89,9 @@ function replaceInFile(file, from, to) {
   }
 
   const content = fs.readFileSync(file, 'utf8');
-  const nextContent = content.replaceAll(from, to);
+  // Avoid rewriting version suffixes inside larger versions such as ^20.11.1.
+  const pattern = new RegExp(`(?<![0-9.])${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9])`, 'g');
+  const nextContent = content.replace(pattern, to);
 
   if (nextContent === content) {
     return;
