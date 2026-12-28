@@ -47,15 +47,15 @@ No reemplaces una instalación con una exportación sin una migración: identifi
 
 ## Revisión trimestral
 
-`.github/workflows/adapter-audit.yml` corre a las 09:00 UTC el 1 de enero, abril, julio y octubre y admite ejecución manual. Abre una incidencia de seguimiento si no existe otra abierta. Su responsable debe:
+Revisa el registro de adaptadores al menos una vez por trimestre. Un responsable debe:
 
 1. Releer todas las fuentes oficiales: confianza, precedencia, alcance, nombres y carga de instrucciones.
-2. Registrar versiones y cambios. Actualizar `reviewedOn` general solo después de revisar todas las rutas de exportación; una incorporación individual puede registrar su propia fecha.
+2. Registrar versiones y cambios en el registro de revisión. Actualizar `reviewedOn` general solo después de revisar todas las rutas de exportación; una incorporación individual puede registrar su propia fecha.
 3. Cambiar registro, tabla y aserciones independientes conjuntamente.
-4. Ejecutar `node scripts/audit-adapters.mjs --check-age`, `npm run test:scripts` y `npm test`.
+4. Ejecutar `npm run test:scripts` y `npm test`, además de una prueba de humo de exportación cuando cambie la CLI.
 5. Adjuntar descubrimiento e invocación reales cuando cambie una afirmación de soporte; sin evidencia mantener `hostInvocation: not-verified`.
-6. Cerrar la incidencia solo cuando se integre el cambio con evidencia.
+6. Registrar el resultado de la revisión en el cambio que actualiza el registro.
 
-El script valida cobertura y genera una lista de revisión; no consulta automáticamente las páginas, deduce soporte ni renueva fechas. `--check-age` falla después de 100 días. La programación se activa al integrar el workflow en la rama predeterminada.
+La revisión se apoya en documentación; no consulta automáticamente las páginas, deduce soporte ni renueva fechas.
 
 Las instrucciones nativas usan `adapters/native-instructions.template.md` y `NGAUTOPILOT-CATALOG.json`, con rutas a las skills emitidas. No copian rutas históricas ni subagentes ausentes. El enlace al catálogo es relativo a las instrucciones, incluida la carpeta anidada de Copilot.

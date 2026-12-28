@@ -81,3 +81,8 @@ jobs:
 
       - name: Check all generated outputs
         run: node scripts/check-generated-drift.mjs catalog.json plugins agent-plugins .agents/skills .agents/plugins/marketplace.json .claude-plugin/marketplace.json
+
+      - name: Validate package inventory and tarball
+        run: |
+          npm run release:inventory
+          npm run pack:dry

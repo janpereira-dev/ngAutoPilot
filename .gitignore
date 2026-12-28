@@ -2,8 +2,9 @@ dist/
 node_modules/
 *.log
 
-# Local Pi harness configuration
+# Local Pi harness configuration and session exports
 .pi/
+pi-session-*.html
 
 .atl/
 .codegraph/

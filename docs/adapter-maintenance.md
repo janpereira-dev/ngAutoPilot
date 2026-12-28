@@ -47,15 +47,15 @@ Do not silently replace an existing installation with a native snapshot. A migra
 
 ## Quarterly review
 
-`.github/workflows/adapter-audit.yml` runs at 09:00 UTC on January, April, July, and October 1, and supports manual dispatch. It opens one tracking issue unless a review is already open. A maintainer owns the issue and must:
+Review the adapter registry at least once per quarter. A maintainer owns the review and must:
 
 1. Re-read every linked first-party source, including trust, precedence, scope, skill naming, and instruction loading rules.
-2. Record documentation/host versions and changes in the issue. Update registry-wide `reviewedOn` only after actually reviewing every export route; individual additions may carry their own review date.
+2. Record documentation/host versions and changes in the review record. Update registry-wide `reviewedOn` only after actually reviewing every export route; individual additions may carry their own review date.
 3. Update the registry, this table, and the independent integration assertions together.
-4. Run `node scripts/audit-adapters.mjs --check-age`, `npm run test:scripts`, and `npm test`.
+4. Run `npm run test:scripts` and `npm test`, plus an adapter export smoke check when the CLI changes.
 5. Attach real host discovery/invocation evidence when changing a runtime-support claim. Otherwise retain `hostInvocation: not-verified`.
-6. Close the issue only after its evidence-linked change is merged.
+6. Record the review outcome in the change that updates the registry.
 
-The audit script validates coverage and generates a review checklist; it does not scrape docs, infer support, or silently refresh review dates. `--check-age` fails after 100 days so a maintainer can detect overdue reviews. Scheduled workflows become active only after their source is merged into the default branch.
+The review is documentation-backed; it does not scrape docs, infer support, or silently refresh review dates.
 
 Native instruction exports use `adapters/native-instructions.template.md` and `NGAUTOPILOT-CATALOG.json`, whose paths point only to emitted skills. Historical source-tree and missing-subagent routes are not copied into native instructions. The catalog pointer is relative to the instruction file, including Copilot\'s nested instruction directory.
