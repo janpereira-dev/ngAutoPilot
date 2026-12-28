@@ -5,6 +5,13 @@ import { scanCandidateSecurity } from '../lib/candidate-security.mjs';
 
 const root = process.cwd();
 const excludedDirectoryNames = new Set(['.git', 'dist', 'node_modules']);
+// Leftover ignored directories from the retired lab must not be scanned as publishable source.
+const excludedLegacyDirectories = new Set([
+  'skill-lab/.cache', 'skill-lab/.venv', 'skill-lab/runs',
+  'skill-lab/security-runtime/node_modules', 'skill-lab/security-runtime/.cache',
+  'skill-lab/security-runtime/dist', 'skill-lab/security-runtime/observations',
+  'skill-lab/security-runtime/test-results', 'skill-lab/security-runtime/playwright-report',
+]);
 const findings = [];
 
 scanDirectory(root);
@@ -43,7 +50,7 @@ function scanDirectory(directory) {
 function isExcludedDirectory(directory, name) {
   if (path.resolve(directory) === root && excludedDirectoryNames.has(name)) return true;
   const relative = toPosixPath(path.relative(root, path.join(directory, name)));
-  return relative.split('/').includes('__pycache__');
+  return relative.split('/').includes('__pycache__') || excludedLegacyDirectories.has(relative);
 }
 
 function scanFileIfText(file) {
