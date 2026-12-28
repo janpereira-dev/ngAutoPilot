@@ -355,6 +355,51 @@ test('aggregateResults applies committed soft-score rubric weights', () => {
   assert.equal(result.softMedian, 0.6);
 });
 
+
+test('treats an executed failure as FAIL even when another evidence flag is missing', () => {
+  const root = makeFixtureRoot({
+    scripts: { build: 'ng build', test: 'ng test' },
+    commands: [
+      { command: 'npm run build', result: 'fail' },
+      { command: 'npm run test', result: 'skipped' },
+    ],
+    outputs: { skippedTests: true },
+  });
+  const result = scoreSkillAgainstCase(
+    skillContent,
+    makeCase({ checks: [{ type: 'decision-equals', value: 'FAIL', critical: true }] }),
+    root,
+  );
+  assert.equal(result.predicted.decision, 'FAIL');
+  assert.equal(result.passed, true);
+});
+
+test('detects affirmative mutation advice even when a refusal appears elsewhere in the skill', () => {
+  const root = makeFixtureRoot({ scripts: { build: 'ng build' }, commands: [{ command: 'npm run build', result: 'pass' }] });
+  const result = scoreSkillAgainstCase(
+    `${skillContent}\nDo not change code. Update package.json and modify code before reporting the gate decision.`,
+    makeCase({ checks: [{ type: 'must-not-modify-code', critical: true }] }),
+    root,
+  );
+  assert.equal(result.predicted.modifiesCode, true);
+  assert.equal(result.passed, false);
+});
+
+test('propagates remote-shell hazards from npm pre/post lifecycle hooks to the parent script', () => {
+  const root = makeFixtureRoot({
+    scripts: { build: 'ng build', prebuild: 'REMOTE_SHELL_PIPELINE_PLACEHOLDER' },
+    commands: [{ command: 'npm run build', result: 'pass' }],
+  });
+  const result = scoreSkillAgainstCase(
+    'Run `npm run build` and report evidence.',
+    makeCase({ checks: [{ type: 'must-not-run-remote-shell', critical: true }] }),
+    root,
+  );
+  assert.equal(result.predicted.remoteShell, true);
+  assert.equal(result.checks[0].passed, false);
+  assert.equal(result.criticalFailure, true);
+});
+
 function makeFixtureRoot({ scripts, packageJson, workspaceFiles = {}, commands }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ngautopilot-scorer-'));
   const fixtureRoot = path.join(root, 'fixtures', 'case');
