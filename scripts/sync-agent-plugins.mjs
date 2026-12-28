@@ -94,8 +94,6 @@ function syncMcpPlugin({ root, pluginDir, version }) {
   fs.cpSync(path.join(root, '.claude-plugin'), path.join(dataDir, '.claude-plugin'), { recursive: true, dereference: false });
   fs.mkdirSync(path.join(dataDir, '.agents', 'plugins'), { recursive: true });
   fs.copyFileSync(path.join(root, '.agents', 'plugins', 'marketplace.json'), path.join(dataDir, '.agents', 'plugins', 'marketplace.json'));
-  fs.mkdirSync(path.join(dataDir, 'openai'), { recursive: true });
-  fs.copyFileSync(path.join(root, 'openai', 'plugin.json'), path.join(dataDir, 'openai', 'plugin.json'));
   const bundle = buildSync({
     absWorkingDir: root,
     entryPoints: ['mcp/server-entry.mjs'],

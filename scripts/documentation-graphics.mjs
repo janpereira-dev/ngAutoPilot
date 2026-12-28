@@ -207,14 +207,14 @@ function distributions(language) {
       + text(118, y + 43, label, 25, 700, color) + text(118, y + 78, detail, 21, 400, colors.muted)
       + line(681, y + 51, 723, y + 51, colors.ink, true) + text(750, y + 44, check, 22, 600, colors.ink, 31);
   });
-  return frame(language, 765, '06', t('Same catalog. Different delivery contracts.', 'Mismo catálogo. Distintos contratos de entrega.'), t('Choose the integration you need; confirm support and behavior in that host.', 'Elige la integración necesaria; confirma soporte y comportamiento en ese host.'), body, t('Local stdio MCP ≠ a ChatGPT web connector. The OpenAI packet is not submitted or verified.', 'MCP stdio local ≠ conector web ChatGPT. El expediente OpenAI no está enviado ni verificado.'));
+  return frame(language, 765, '06', t('Same catalog. Different delivery contracts.', 'Mismo catálogo. Distintos contratos de entrega.'), t('Choose the integration you need; confirm support and behavior in that host.', 'Elige la integración necesaria; confirma soporte y comportamiento en ese host.'), body, t('Local stdio MCP has a different trust and transport contract than a hosted connector.', 'El MCP stdio local tiene un contrato de confianza y transporte distinto al de un conector alojado.'));
 }
 function chapters(language) {
   const t = (en, es) => choose(language, en, es);
   const routes = [
     [t('New here?', '¿Primera visita?'), [t('Getting started', 'Primeros pasos'), t('First Angular task', 'Primera tarea Angular'), t('Troubleshooting', 'Solución de problemas')], colors.teal, 'compass'],
     [t('Daily work', 'Trabajo diario'), [t('Pick a pack', 'Elegir un pack'), t('CLI + version guides', 'CLI + guías de versiones'), t('Update / uninstall', 'Actualizar / desinstalar')], colors.blue, 'code'],
-    [t('Maintain / contribute', 'Mantener / contribuir'), [t('Contributing', 'Contribuir'), t('Maintainer guide', 'Guía de mantenimiento'), t('Release checklist', 'Lista de publicación')], colors.violet, 'branch'],
+    [t('Maintain / contribute', 'Mantener / contribuir'), [t('Contributing', 'Contribuir'), t('Contributing', 'Contribuir'), t('Validation', 'Validación')], colors.violet, 'branch'],
   ];
   let body = '';
   routes.forEach(([title, stops, color, glyph], index) => {

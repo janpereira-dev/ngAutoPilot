@@ -59,4 +59,4 @@ Official references reviewed on 2026-10-01: [Codex MCP](https://learn.chatgpt.co
 
 ## Release check
 
-Run `npm pack --dry-run --json` and confirm that `mcp/`, `lib/agent-plugins/`, and `agent-plugins/` are present while `skill-lab/` is absent.
+Run `npm pack --dry-run --json` and confirm that `mcp/`, `lib/agent-plugins/`, and `agent-plugins/` are present while tests and local artifacts are absent.

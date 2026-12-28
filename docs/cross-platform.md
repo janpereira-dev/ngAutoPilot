@@ -40,5 +40,5 @@ npm run consistency:validate
 ## Known limitations
 
 - Symlinks are supported but not required. `safe-fs.mjs` detects and validates them.
-- The frontmatter validator (`scripts/validate-skill-frontmatter.py`) uses Python; a `.ps1` twin exists for Windows.
+- The frontmatter validator (`scripts/validate-skill-frontmatter.py`) uses Python and PyYAML; check tool availability before claiming validation.
 - Git attributes define normalization; inspect actual local files and diffs rather than assuming every line-ending issue is impossible.

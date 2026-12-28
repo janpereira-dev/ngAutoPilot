@@ -43,11 +43,11 @@ Esto conserva el descubrimiento y la compatibilidad de activos, plugins y URLs. 
 
 `ngautopilot-tools` es de solo lectura. `platform.inventory` lista skills, saltos Angular, packs, adaptadores, subagentes, distribución y señales estructurales. `angular.installation.resolve` resuelve evidencia de un proyecto local; `angular.resolve` usa una instantánea enviada por el cliente sin leer sus rutas. `upgrade.plan` planifica saltos explícitos y `catalog.quality` informa señales deterministas. También hay búsqueda, rutas, packs, stack, compatibilidad y consistencia: 13 herramientas en total.
 
-El inventario representa el contrato de `package.json`, no los archivos visibles en cada artefacto. Manifiesto de repositorio, fuente y entrega npm/plugin no equivalen a publicación remota. La calidad estructural no certifica valor semántico; promover orientación requiere benchmarks, pruebas adversariales y revisión humana de [Skill Lab](../skill-lab/README.es.md).
+El inventario representa el contrato de `package.json`, no los archivos visibles en cada artefacto. Manifiesto de repositorio, fuente y entrega npm/plugin no equivalen a publicación remota. La calidad estructural no certifica valor semántico; promover orientación requiere revisión humana y evidencia de validación acotada.
 
 ## Veracidad de adaptadores y distribución
 
-`ngautopilot adapters --json` lista los diez IDs y su estado. Nativo, adaptado, experimental, no verificado y solo exportación no son intercambiables. Existen manifiestos Claude/Codex, una fuente OpenAI solo con skills y adaptadores Copilot, Cursor, Gemini, Hermes, OpenClaw, OpenCode, Pi y genérico. Un manifiesto no demuestra aceptación de un marketplace.
+`ngautopilot adapters --json` lista los diez IDs y su estado. Nativo, adaptado, experimental, no verificado y solo exportación no son intercambiables. Existen manifiestos Claude/Codex, una superficie de paquete Pi y adaptadores Copilot, Cursor, Gemini, Hermes, OpenClaw, OpenCode, Pi y genérico. Un manifiesto no demuestra aceptación de un marketplace.
 
 ## Incorporación de investigación local
 
@@ -56,7 +56,7 @@ El inventario representa el contrato de `package.json`, no los archivos visibles
 1. Elimina credenciales, tokens, datos personales, hosts internos, nombres de clientes, código privado y contenido sin licencia.
 2. Registra origen, fecha, permiso/licencia y afirmación pública respaldada.
 3. Añade pruebas y fixtures deterministas únicamente con material saneado.
-4. Ejecuta seguridad, catálogo, distribución y los gates de Skill Lab pertinentes.
+4. Ejecuta seguridad, catálogo, distribución y las validaciones pertinentes.
 
 ## Angular 23 y posteriores
 

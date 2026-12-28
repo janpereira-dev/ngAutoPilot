@@ -64,7 +64,7 @@ writing files.
 ### `ngautopilot quality [--json]`
 
 Report structural content signals for every source skill. It verifies no
-semantic usefulness by itself; use the Skill Lab and human review before
+semantic usefulness by itself; use targeted validation and human review before
 promoting a changed skill.
 
 ### `ngautopilot install`

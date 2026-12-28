@@ -24,43 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  security-packet:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.publish == true)
-    outputs:
-      commit: ${{ steps.identity.outputs.commit }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version-file: .nvmrc
-      - name: Verify the Node runtime
-        run: |
-          actual="$(node --version)"
-          echo "Node.js ${actual}"
-          test "${actual}" = "v$(cat .nvmrc)"
-
-      - name: Bind review to the checked-out commit on main history
-        id: identity
-        run: |
-          node --input-type=module -e "import fs from 'node:fs'; import {verifyReleaseTag} from './lib/release-publication.mjs'; verifyReleaseTag(JSON.parse(fs.readFileSync('package.json')).version, process.env.RELEASE_TAG);"
-          git merge-base --is-ancestor HEAD origin/main
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Build exact-commit security packet (not an approval)
-        run: npm run review:sage:pack
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
-        with:
-          name: release-security-packet
-          path: dist/review/sage
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
-
   publish:
-    needs: security-packet
     environment: release-security
     permissions:
       contents: write
@@ -71,6 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -78,98 +43,32 @@ jobs:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
 
+      - name: Set up Python for frontmatter validation
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+
       - name: Verify the Node runtime
         run: |
           actual="$(node --version)"
           echo "Node.js ${actual}"
           test "${actual}" = "v$(cat .nvmrc)"
 
-      - name: Download the reviewed packet from this workflow run
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-security-packet
-          path: dist/review/approved
-
-      - name: Verify approval targets the exact checked-out commit
-        env:
-          REVIEWED_COMMIT: ${{ needs.security-packet.outputs.commit }}
+      - name: Bind release to the checked-out commit on main history
         run: |
-          node --input-type=module -e "import {execFileSync} from 'node:child_process'; import {verifySagePacket} from './lib/sage-review.mjs'; const head=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(); if(head!==process.env.REVIEWED_COMMIT) throw new Error('Review/source identity mismatch'); verifySagePacket({sourceRoot:process.cwd(),packetRoot:'dist/review/approved',commit:head});"
+          node --input-type=module -e "import fs from 'node:fs'; import {verifyReleaseTag} from './lib/release-publication.mjs'; verifyReleaseTag(JSON.parse(fs.readFileSync('package.json')).version, process.env.RELEASE_TAG);"
+          git merge-base --is-ancestor HEAD origin/main
 
       - name: Install dependencies
-        run: npm ci
-
-      - name: Set up Python audit runtime
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
-        with:
-          python-version: '3.12'
-
-      - name: Audit internal Python dependencies without source builds
         run: |
-          python -m pip install --only-binary=:all: pip-audit==2.10.1 PyYAML==6.0.3
-          python scripts/audit-python-dependencies.py
+          npm ci
+          python -m pip install --only-binary=:all: PyYAML==6.0.3
 
-      - name: Scan skill content
-        run: npm run security:scan
-
-      - name: Audit dependencies and bilingual documentation
-        run: npm audit --include=dev --audit-level=low && npm run docs:validate && npm run docs:graphics:check
-
-      - name: Validate skills
-        run: npm run skills:validate
-
-      - name: Validate skill frontmatter
-        run: npm run skills:validate:frontmatter
-
-      - name: Validate distribution contract
-        run: npm run distribution:validate
-
-      - name: Regenerate catalog
-        run: npm run skills:catalog
-
-      - name: Sync plugin bundles
-        run: npm run plugins:sync
-
-      - name: Sync Agent Plugins
-        run: npm run agent-plugins:sync
-
-      - name: Validate OpenAI public package
-        run: npm run openai:validate
-
-      - name: Check generated drift
-        run: git diff --exit-code -- catalog.json plugins agent-plugins .agents/plugins/marketplace.json .claude-plugin/marketplace.json
-
-      - name: Validate consistency
-        run: npm run consistency:validate
-
-      - name: Validate marketplaces
-        run: npm run marketplaces:validate
-
-      - name: Check release version and tests
-        run: npm run release:check-version && npm run test:scripts && npm test
-
-      - name: Verify reviewed source bytes again after tests and generation
-        run: node --input-type=module -e "import {execFileSync} from 'node:child_process'; import {verifySagePacket} from './lib/sage-review.mjs'; verifySagePacket({sourceRoot:process.cwd(),packetRoot:'dist/review/approved',commit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()});"
-
-      - name: Build publish bundles
-        run: npm run skills:publish:pack
+      - name: Run release validation
+        run: npm run release:validate
 
       - name: Build Agent Plugin archives
         run: npm run agent-plugins:pack
-
-      - name: Build OpenAI public package
-        run: npm run openai:pack
-
-      - name: Validate publish bundles
-        run: npm run publish:validate
-
-      - name: Archive publish bundles
-        run: |
-          cd dist/publish
-          for dir in */ ; do
-            name="${dir%/}"
-            tar -czf "${name}.tar.gz" "${name}"
-          done
 
       - name: Inventory all release surfaces and pack exact npm archive
         run: npm run release:inventory -- --require-bundles
@@ -180,17 +79,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.RELEASE_NPM_TOKEN }}
 
       - name: Normalize release sidecar names
-        run: |
-          # action-gh-release v3 rejects duplicate asset basenames
-          mv dist/agent-plugins/SHA256SUMS dist/agent-plugins/agent-plugins-SHA256SUMS
-          mv dist/openai-plugin/SHA256SUMS dist/openai-plugin/openai-plugin-SHA256SUMS
+        run: mv dist/agent-plugins/SHA256SUMS dist/agent-plugins/agent-plugins-SHA256SUMS
 
       - name: Publish release artifacts
         uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           files: |
-            dist/publish/*.tar.gz
             dist/agent-plugins/*
-            dist/openai-plugin/*
             dist/release/*
-            dist/security/python-dependency-audit.json

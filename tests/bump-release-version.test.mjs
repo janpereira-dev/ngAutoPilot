@@ -21,12 +21,6 @@ test('updates versioned assets without rewriting changelog history', () => {
     write(directory, 'agent-plugins/example/plugin.json', '{"version":"0.5.1"}\n');
     write(directory, 'mcp/server-entry.mjs', "const version = '0.5.1';\n");
     write(directory, 'CHANGELOG.md', '# Changelog\n\n## 0.5.1 - 2026-07-16\n');
-    write(directory, 'openai/plugin.json', '{\"version\":\"0.5.1\"}\n');
-    write(directory, 'openai/submission/0.5.1/release-notes.md', 'Release version: 0.5.1\n');
-    write(directory, 'docs/superpowers/plans/archived.md', 'Historical release 0.5.1\n');
-    write(directory, 'docs/rollout-evidence/snapshot.json', '{"publishedVersion":"0.5.1"}\n');
-    write(directory, 'docs/security-release-audit.md', 'Historical audit of 0.5.1\n');
-    write(directory, 'docs/security-release-audit.es.md', 'Auditoria historica de 0.5.1\n');
 
     const result = spawnSync(process.execPath, [scriptPath, '0.5.2'], {
       cwd: directory,
@@ -41,18 +35,10 @@ test('updates versioned assets without rewriting changelog history', () => {
     assert.match(fs.readFileSync(path.join(directory, 'agent-plugins/example/plugin.json'), 'utf8'), /0\.5\.2/);
     assert.match(fs.readFileSync(path.join(directory, 'mcp/server-entry.mjs'), 'utf8'), /0\.5\.2/);
     assert.match(fs.readFileSync(path.join(directory, 'CHANGELOG.md'), 'utf8'), /0\.5\.1/);
-    assert.match(fs.readFileSync(path.join(directory, 'openai/plugin.json'), 'utf8'), /0\.5\.2/);
-    assert.match(fs.readFileSync(path.join(directory, 'openai/submission/0.5.2/release-notes.md'), 'utf8'), /0\.5\.2/);
-    assert.match(fs.readFileSync(path.join(directory, 'openai/submission/0.5.1/release-notes.md'), 'utf8'), /0\.5\.1/);
     const lockfile = JSON.parse(fs.readFileSync(path.join(directory, 'package-lock.json'), 'utf8'));
     assert.equal(lockfile.version, '0.5.2');
     assert.equal(lockfile.packages[''].version, '0.5.2');
     assert.equal(lockfile.packages['node_modules/example'].version, '0.5.1');
-    assert.match(fs.readFileSync(path.join(directory, 'docs/superpowers/plans/archived.md'), 'utf8'), /0\.5\.1/);
-    assert.equal(fs.readFileSync(path.join(directory, 'docs/rollout-evidence/snapshot.json'), 'utf8'), '{"publishedVersion":"0.5.1"}\n');
-    for (const name of ['docs/security-release-audit.md', 'docs/security-release-audit.es.md']) {
-      assert.match(fs.readFileSync(path.join(directory, name), 'utf8'), /0\.5\.1/);
-    }
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
   }

@@ -152,8 +152,6 @@ This checkout's `doctor` reports **36 packs and 10 adapters**. Run `doctor`, `pa
 
 Adapter IDs: `claude`, `codex`, `copilot`, `cursor`, `gemini`, `generic`, `hermes`, `openclaw`, `opencode`, `pi`. Native, adapter, experimental, and unverified are different statuses. [Installation matrix](docs/agent-installation-matrix.md).
 
-The OpenAI packet in this branch is **skills-only**, **not submitted**, and **not OpenAI verified**. Human attestations remain human actions. Run `npm run openai:validate` and `npm run openai:pack` for the current skills-only package. [Release boundary](docs/openai-marketplace-release.md).
-
 ## 📚 Choose your next chapter
 
 ![Three reading routes: first use, daily work, and maintaining or contributing.](assets/reading-routes.svg)
@@ -168,7 +166,7 @@ The OpenAI packet in this branch is **skills-only**, **not submitted**, and **no
 | Maintain installed files | [Updating](docs/updating.md), [uninstalling](docs/uninstalling.md) |
 | Understand roles and review rules | [Roles](docs/agents-and-subagents.md), [prompts and guardrails](docs/prompts-and-guardrails.md) |
 | Register the separate MCP server | [MCP and ChatGPT](docs/mcp-and-chatgpt.md) |
-| Contribute or release | [Contributing](CONTRIBUTING.md), [maintainer guide](docs/maintainer-guide.md), [release checklist](docs/release-checklist.md) |
+| Contribute | [Contributing](CONTRIBUTING.md) |
 
 **All guides, historical records, and translation status:** [English map](docs/README.md) · [Mapa en español](docs/README.es.md).
 
@@ -188,7 +186,7 @@ npm run npx-skills:validate
 npm run consistency:validate
 ```
 
-The [release checklist](docs/release-checklist.md) covers the full validation and packaging procedure. These commands can regenerate files: inspect the diff. Local checks do not prove publication or review approval.
+Run `npm run release:validate` for the full validation and packaging procedure. These commands can regenerate files: inspect the diff. Local checks do not prove publication or review approval.
 
 ## License and community
 
@@ -196,4 +194,4 @@ MIT · [License](LICENSE) · [Security reporting](SECURITY.md) · [Code of condu
 
 ## Release and publication roadmap
 
-[0.11.2 release and publication tasks](docs/publication-plan.md) · [Capability platform](docs/capability-platform.md) · [Native exports](docs/adapter-maintenance.md) · [Safe pack transitions](docs/pack-transitions.md)
+[Capability platform](docs/capability-platform.md) · [Native exports](docs/adapter-maintenance.md) · [Safe pack transitions](docs/pack-transitions.md)

@@ -48,7 +48,7 @@ npm run consistency:validate
 ## Límites conocidos
 
 - Los enlaces simbólicos no son obligatorios; el código de seguridad comprueba sus destinos.
-- El validador `scripts/validate-skill-frontmatter.py` requiere Python; comprueba la disponibilidad de las herramientas antes de afirmar que validaste todo.
+- El validador `scripts/validate-skill-frontmatter.py` requiere Python y PyYAML; comprueba la disponibilidad de las herramientas antes de afirmar que validaste todo.
 - La normalización Git no prueba cómo se guardó cada archivo local. Revisa diferencias antes de publicar.
 
 [Solución de problemas](troubleshooting.es.md).

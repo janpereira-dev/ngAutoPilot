@@ -27,11 +27,9 @@ Elimina credenciales y datos de clientes de la evidencia. Si no encuentras un ca
 - Valores predeterminados peligrosos en bundles.
 - Riesgos de dependencias o cadena de suministro.
 
-## Revisión local
+## Comprobaciones locales
 
-El paquete de revisión Sage puede ayudar a revisar `skills/**/SKILL.md`, `adapters/**`, `.github/workflows/**` y `scripts/*.mjs` antes de una revisión pública. Su generación no implica haber instalado o ejecutado un proveedor externo.
-
-No sustituye la notificación a responsables ni las validaciones del repositorio. [Modelo de seguridad](docs/security-model.es.md) · [Revisión Sage](docs/sage-review.es.md).
+Ejecuta `npm run security:scan` y `npm run skills:validate` antes de abrir una revisión. No sustituye la notificación a responsables ni las validaciones del repositorio. [Modelo de seguridad](docs/security-model.es.md).
 
 ## Objetivo de respuesta
 

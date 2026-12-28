@@ -78,6 +78,6 @@ Fuentes oficiales revisadas el 2026-10-01: [MCP en Codex](https://learn.chatgpt.
 
 ## Comprobación de publicación
 
-Ejecuta `npm pack --dry-run --json` y comprueba que aparecen `mcp/`, `lib/agent-plugins/` y `agent-plugins/`, mientras `skill-lab/` queda fuera.
+Ejecuta `npm pack --dry-run --json` y comprueba que aparecen `mcp/`, `lib/agent-plugins/` y `agent-plugins/`, mientras tests y artefactos locales quedan fuera.
 
 [Instalación](installation.es.md) · [Matriz de agentes](agent-installation-matrix.es.md).

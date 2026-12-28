@@ -50,18 +50,9 @@ Examples include:
 - unsafe defaults in generated bundles
 - dependency or supply-chain issues in workflows
 
-## Local Review Layer
+## Local checks
 
-Sage can be used locally to review agent instructions and publish workflows before they reach a pull request.
-
-Use Sage to inspect:
-
-- `skills/**/SKILL.md`
-- `adapters/**`
-- `.github/workflows/**`
-- `scripts/*.mjs`
-
-Do not treat Sage as a replacement for reporting a security issue to maintainers.
+Run `npm run security:scan` and `npm run skills:validate` before opening a pull request. These checks do not replace reporting a security issue to maintainers.
 
 ## Response Goal
 
