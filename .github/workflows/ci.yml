@@ -23,7 +23,6 @@ jobs:
         directory:
           - .
           - agent-plugins/ngautopilot-tools/data
-          - skill-lab/security-runtime
     steps:
       - name: Check out repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -61,6 +60,11 @@ jobs:
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
 
+      - name: Set up Python for frontmatter validation
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+
       - name: Verify the Node runtime
         run: |
           actual="$(node --version)"
@@ -68,37 +72,12 @@ jobs:
           test "${actual}" = "v$(cat .nvmrc)"
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          python -m pip install --only-binary=:all: PyYAML==6.0.3
 
-      - name: Audit all dependencies from the public npm registry
-        run: npm audit --include=dev --audit-level=low --registry=https://registry.npmjs.org
+      - name: Run release validation
+        run: npm run release:validate
 
-      - name: Validate skill frontmatter
-        run: npm run skills:validate:frontmatter
-
-      - name: Scan skill content
-        run: npm run security:scan
-
-      - name: Validate distribution contract
-        run: npm run distribution:validate
-
-      - name: Validate public skill bundle files
-        run: npm run npx-skills:validate
-
-      - name: Regenerate catalog
-        run: npm run skills:catalog
-
-      - name: Sync plugin bundles
-        run: npm run plugins:sync
-
-      - name: Validate OpenAI public package
-        run: npm run openai:validate
-
-      - name: Check generated drift
-        run: git diff --exit-code -- catalog.json plugins .agents/plugins/marketplace.json .claude-plugin/marketplace.json
-
-      - name: Build publish bundles
-        run: npm run skills:publish:pack
-
-      - name: Validate publish bundles
-        run: npm run publish:validate
+      - name: Check all generated outputs
+        run: node scripts/check-generated-drift.mjs catalog.json plugins agent-plugins .agents/skills .agents/plugins/marketplace.json .claude-plugin/marketplace.json

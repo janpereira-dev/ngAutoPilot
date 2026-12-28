@@ -44,7 +44,6 @@ test('reports platform assets and deterministic content signals without semantic
   assert.ok(inventory.subagents.some(({ id }) => id === 'athenian-angular-architect'));
   assert.equal(inventory.subagents.some(({ id }) => /^\d+-/.test(id)), false);
   assert.equal(inventory.distribution.mcpServer.availability, 'npm-and-agent-plugin');
-  assert.equal(inventory.distribution.openaiPackage.availability, 'source-only');
   const mirroredTools = createRepositoryTools({ root: path.join(root, 'agent-plugins', 'ngautopilot-tools', 'data') });
   assert.deepEqual(mirroredTools.platformInventory().distribution, inventory.distribution);
   assert.equal(quality.summary.skillCount, 413);

@@ -35,7 +35,7 @@ A deterministic rule is eligible only when all predicates match and its evidence
 
 ## Gate Quality Benchmark: proposed pilot contract
 
-Reuse existing Skill Lab test/adversarial splits, repeated-run and critical-regression controls where applicable. They are infrastructure, not proof that every Angular gate is calibrated.
+Reuse existing test/adversarial splits, repeated-run and critical-regression controls where applicable. They are infrastructure, not proof that every Angular gate is calibrated.
 
 For each gate, bind inputs and oracle to exact commits, toolchain and fixture hashes. Include:
 

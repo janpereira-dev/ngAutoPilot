@@ -59,7 +59,6 @@ test('exposes the complete read-only MCP catalog and platform tools', async (t) 
   assert.equal(inventory.isError, undefined);
   const inventoryPayload = JSON.parse(inventory.content[0].text);
   assert.equal(inventoryPayload.distribution.mcpServer.availability, 'npm-and-agent-plugin');
-  assert.equal(inventoryPayload.distribution.openaiPackage.availability, 'source-only');
 
   const projectRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ngautopilot-mcp-angular-'));
   t.after(() => fs.rmSync(projectRoot, { recursive: true, force: true }));

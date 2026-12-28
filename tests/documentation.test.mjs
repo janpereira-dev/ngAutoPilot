@@ -21,7 +21,7 @@ function fixture(t) {
     fs.writeFileSync(path.join(root, file), content);
   };
   write('scripts/documentation.mjs', fs.readFileSync(path.join(sourceRoot, 'scripts/documentation.mjs'), 'utf8'));
-  for (const file of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'ROADMAP.md', 'CHANGELOG.md', 'agents/ngautopilot/README.md', 'skill-lab/README.md', 'skill-lab/POLICY.md', 'skill-lab/CHANGELOG.md', 'skills/angular/upgrades/21-to-22/README.md']) write(file, '# Guide\n\n## Details\n\nReader guidance.\n');
+  for (const file of ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'ROADMAP.md', 'CHANGELOG.md', 'agents/ngautopilot/README.md', 'skills/angular/upgrades/21-to-22/README.md']) write(file, '# Guide\n\n## Details\n\nReader guidance.\n');
   write('docs/example.md', '# Example\n');
   for (const guide of ['getting-started', 'packs', 'troubleshooting']) write(`docs/${guide}.md`, `# ${guide}\n`);
   const run = (...args) => spawnSync(process.execPath, [path.join(root, 'scripts/documentation.mjs'), ...args], { cwd: root, encoding: 'utf8' });

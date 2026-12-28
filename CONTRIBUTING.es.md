@@ -83,10 +83,8 @@ La orientación específica de un proveedor corresponde a `adapters/`, no al con
 2. Ejecutar `npm run skills:validate`.
 3. Ejecutar `npm run skills:catalog`.
 4. Sincronizar bundles afectados mediante `npm run plugins:sync` y `npm run agent-plugins:sync`.
-5. Ejecutar `npm run skills:publish:pack` si cambia el empaquetado público.
-6. Ejecutar `npm run review:sage:pack` si cambian instrucciones, workflows o scripts de publicación.
-7. Confirmar la entrada del catálogo y revisar las diferencias generadas.
-8. Abrir la revisión explicando problema, alcance, pruebas y limitaciones; resolver los comentarios.
+5. Confirmar la entrada del catálogo y revisar las diferencias generadas.
+6. Abrir la revisión explicando problema, alcance, pruebas y limitaciones; resolver los comentarios.
 
 Para documentación, actualiza tanto el original inglés como su compañero `.es.md`, ejecuta `npm run docs:index` y `npm run docs:validate`. No presentes una traducción parcial como completa.
 
@@ -99,7 +97,7 @@ en el commit el servidor generado, los manifiestos copiados y las licencias de
 `third-party/`, junto con los manifiestos originales. El generador copia las
 licencias y avisos completos de las dependencias incluidas en el bundle autónomo;
 la licencia propia del proyecto sigue siendo MIT. No desactives las comprobaciones
-de diferencias generadas. Ejecuta todas las validaciones de release y Skill Lab,
+de diferencias generadas. Ejecuta todas las validaciones de release,
 no solo pruebas MCP acotadas. Publica las distribuciones modificadas en una nueva
 release, sin reemplazar etiquetas ni archivos de una release existente.
 
@@ -120,4 +118,4 @@ Separa trabajos no relacionados. Usa commits convencionales y no añadas atribuc
 - [ ] Guías inglesa y española alineadas.
 - [ ] Evidencia y limitaciones comunicadas.
 
-[Guía de mantenimiento](docs/maintainer-guide.es.md) · [Seguridad](SECURITY.es.md).
+[Seguridad](SECURITY.es.md).

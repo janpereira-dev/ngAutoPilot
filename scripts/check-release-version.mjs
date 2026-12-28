@@ -58,14 +58,6 @@ for (const skill of catalog.skills ?? []) {
   }
 }
 
-const openAiManifestPath = path.join('openai', 'plugin.json');
-if (!fs.existsSync(openAiManifestPath)) {
-  errors.push('openai/plugin.json is missing');
-} else {
-  const openAiManifest = JSON.parse(fs.readFileSync(openAiManifestPath, 'utf8'));
-  if (openAiManifest.version !== currentVersion) errors.push(`openai/plugin.json version ${openAiManifest.version ?? 'missing'} does not match ${currentVersion}`);
-  if (!fs.existsSync(path.join('openai', 'submission', currentVersion))) errors.push(`openai/submission/${currentVersion}/ is missing`);
-}
 for (const manifestPath of findTextFiles('plugins').filter((file) => file.endsWith('plugin.json'))) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
@@ -94,14 +86,6 @@ for (const marketplacePath of ['.agents/plugins/marketplace.json', '.claude-plug
       errors.push(`${marketplacePath} plugin ${plugin.name} version ${plugin.version} does not match ${currentVersion}`);
     }
   }
-}
-
-for (const [filePath, pattern] of [
-  ['skill-lab/python/pyproject.toml', /^version\s*=\s*"([^"]+)"/m],
-  ['skill-lab/python/ngautopilot_skillopt/__init__.py', /^__version__\s*=\s*"([^"]+)"/m],
-]) {
-  const version = fs.readFileSync(filePath, 'utf8').match(pattern)?.[1];
-  if (version !== currentVersion) errors.push(`${filePath} version ${version ?? 'missing'} does not match ${currentVersion}`);
 }
 
 if (errors.length > 0) {

@@ -24,7 +24,6 @@ test('renders distribution metadata in the human-readable platform inventory', (
 
   assert.equal(platform.status, 0, platform.stderr);
   assert.match(platform.stdout, /Claude=repository-manifest \(\.claude-plugin\/marketplace\.json\)/);
-  assert.match(platform.stdout, /OpenAI=source-only \(openai\/plugin\.json\)/);
   assert.match(platform.stdout, /MCP=npm-and-agent-plugin \(mcp\/server-entry\.mjs\)/);
   assert.doesNotMatch(platform.stdout, /\[object Object\]/);
 });

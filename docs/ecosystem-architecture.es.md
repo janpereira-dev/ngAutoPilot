@@ -82,4 +82,4 @@ El catálogo indexa.
 El instalador aplica.
 ```
 
-[Instalación](installation.es.md) · [Mantenimiento](maintainer-guide.es.md).
+[Instalación](installation.es.md) · [Contribución](../CONTRIBUTING.es.md).

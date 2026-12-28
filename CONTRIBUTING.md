@@ -135,11 +135,9 @@ Provider-specific guidance belongs in `adapters/`, not in `skills/`.
 3. Run `npm run skills:catalog`.
    Regenerate affected bundles with `npm run plugins:sync` and
    `npm run agent-plugins:sync`, then review the generated diff.
-4. Run `npm run skills:publish:pack` when the change affects public packaging.
-5. Run `npm run review:sage:pack` when the change touches agent instructions, workflows, or publish scripts.
-6. Confirm `catalog.json` contains the expected entry.
-7. Open a pull request with a short explanation of the problem solved.
-8. Address review feedback.
+4. Confirm `catalog.json` contains the expected entry.
+5. Open a pull request with a short explanation of the problem solved.
+6. Address review feedback.
 
 ## Branch Naming
 
@@ -173,8 +171,6 @@ second operational skill catalog. A partial edition is not complete coverage.
 - [ ] No private or confidential content is included.
 - [ ] `npm run skills:validate` passes.
 - [ ] `npm run skills:catalog` was run.
-- [ ] `npm run skills:publish:pack` was run when publish output changed.
-- [ ] `npm run review:sage:pack` was run when agent instructions or workflows changed.
 
 ## Contributing guardrails, subagents, and adapters
 
@@ -213,12 +209,10 @@ npm run plugins:sync
 npm run agent-plugins:sync
 npm run test:scripts
 npm run release:validate
-npm run skill-lab:ci
-npm run review:sage:pack
 claude plugin validate .
 ```
 
-Run suites sequentially when they create temporary source fixtures. Review generated diffs; do not hand-edit the catalog or generated bundles. Follow [pack transitions](docs/pack-transitions.md) for filesystem changes and [Sage review](docs/sage-review.md) for high-risk operations. Packet creation is not security approval.
+Run suites sequentially when they create temporary source fixtures. Review generated diffs; do not hand-edit the catalog or generated bundles. Follow [pack transitions](docs/pack-transitions.md) for filesystem changes.
 
 ## MCP dependency updates
 
@@ -229,11 +223,11 @@ server bundle, mirrored package metadata, and `third-party/` license files with
 the root manifests. The generator copies complete upstream licenses/notices for
 dependencies actually included in the standalone bundle; the project's own
 license remains MIT. Never bypass generated-drift checks. Run the full release
-and Skill Lab gates, not only focused MCP tests. Publish changed distributions
+gates, not only focused MCP tests. Publish changed distributions
 under a new release instead of replacing an existing release tag or assets.
 
 ## Required PR checks and review
 
-`validate-release` validates skills, catalog generation/drift, distribution, scripts, and integration tests on every PR. `validate-skill-lab` validates the behavioral lab and the full release contract. Both have unique, stable check names without path filters and are configured as required status checks with an up-to-date base branch. GitHub repository protection is an external setting; workflow YAML alone is insufficient.
+`validate-release` validates skills, catalog generation/drift, distribution, scripts, and integration tests on every PR. GitHub repository protection is an external setting; workflow YAML alone is insufficient.
 
 Required human/code-owner approval remains in force. Fix actionable reviewer threads, rerun checks after each relevant revision, and re-fetch review/check state before calling a PR merge-ready. Never forge an approval or weaken protection to make a status green. The [architecture diagrams](docs/ecosystem-architecture.md) explain the source, selection, compatibility, adapter, and publication boundaries.

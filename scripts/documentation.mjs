@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const command = process.argv[2] ?? 'validate';
 const allowIncomplete = process.argv.includes('--allow-incomplete');
 const rootDocs = ['README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'ROADMAP.md', 'CHANGELOG.md'];
-const extraDocs = ['agents/ngautopilot/README.md', 'skill-lab/README.md', 'skill-lab/POLICY.md', 'skill-lab/CHANGELOG.md', 'skills/angular/upgrades/21-to-22/README.md'];
+const extraDocs = ['agents/ngautopilot/README.md', 'skills/angular/upgrades/21-to-22/README.md'];
 
 function walk(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -26,7 +26,7 @@ function documentationFiles() {
   for (const file of recorded) {
     const validPath = typeof file === 'string' && !file.includes('\\') && !file.includes(':') && !path.posix.isAbsolute(file)
       && file.split('/').every(segment => segment && segment !== '.' && segment !== '..');
-    const inScope = validPath && (rootDocs.includes(file) || extraDocs.includes(file) || file.startsWith('docs/') || file.startsWith('openai/submission/'));
+    const inScope = validPath && (rootDocs.includes(file) || extraDocs.includes(file) || file.startsWith('docs/'));
     if (!inScope || !file.endsWith('.md') || file.endsWith('.es.md') || file.endsWith('/SKILL.md')) throw new Error(`Invalid recorded documentation source: ${String(file)}`);
     let current = root;
     for (const segment of file.split('/')) {
@@ -34,7 +34,7 @@ function documentationFiles() {
       if (fs.existsSync(current) && fs.lstatSync(current).isSymbolicLink()) throw new Error(`Recorded documentation must not follow symlinks: ${file}`);
     }
   }
-  return [...new Set([...recorded, ...rootDocs, ...extraDocs, ...walk(path.join(root, 'docs')), ...walk(path.join(root, 'openai', 'submission'))])]
+  return [...new Set([...recorded, ...rootDocs, ...extraDocs, ...walk(path.join(root, 'docs'))])]
     .filter(file => file.endsWith('.md') && !file.endsWith('.es.md') && !file.endsWith('/SKILL.md') && !file.endsWith('.template.md'))
     .sort();
 }
@@ -45,7 +45,7 @@ function writeIfChanged(file, content) {
   if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== content) fs.writeFileSync(target, content);
 }
 function spanish(file) { return file.replace(/\.md$/, '.es.md'); }
-function historical(file) { return /^(?:CHANGELOG|skill-lab\/CHANGELOG)|^docs\/(?:specs|superpowers)\/|^openai\/submission\/|^docs\/angular-caniuse\/|^docs\/new-skills-audit\.md$/.test(file); }
+function historical(file) { return /^CHANGELOG/.test(file); }
 function prose(content) {
   let fence;
   return content.split(/\r?\n/).map(line => {
@@ -105,8 +105,8 @@ function generateIndex(checkOnly = false) {
       ? `\n\n![${language === 'en' ? 'Reading routes for first use, daily work, and maintenance.' : 'Rutas de lectura para primer uso, trabajo diario y mantenimiento.'}](../assets/reading-routes${language === 'es' ? '.es' : ''}.svg)`
       : '';
     const scope = language === 'en'
-      ? 'This index covers reader-facing documentation, including root policies, all Markdown under `docs/`, role-registry guidance, Skill Lab guides, versioned submission records, and the Angular hop README. Runtime `SKILL.md`, agent prompts/roles, adapter templates, benchmark inputs, and generated copies remain operational source artifacts, not independently translated instructions. Their purpose and use are explained by the bilingual guides. Historical records retain their original dates and decisions; they are not current feature guarantees. This complete map is for a repository checkout: Skill Lab and versioned OpenAI submission records are intentionally absent from the npm tarball, so their links require the checkout.'
-      : 'Este índice cubre documentación para lectores: políticas raíz, todo Markdown de `docs/`, guía del registro de roles, guías de Skill Lab, expedientes de envío y README del salto Angular. Los archivos operativos `SKILL.md`, prompts y roles de agentes, plantillas de adaptadores, entradas de benchmarks y copias generadas conservan sus instrucciones canónicas; no se convierten en instrucciones independientes traducidas. Las guías bilingües explican su uso. Los registros históricos conservan fechas y decisiones y no garantizan capacidades actuales. Este mapa completo corresponde al checkout del repositorio: Skill Lab y los expedientes de envío OpenAI no se incluyen en npm; sus enlaces requieren ese checkout.';
+      ? 'This index covers reader-facing documentation, including root policies, all Markdown under `docs/`, role-registry guidance, and the Angular hop README. Runtime `SKILL.md`, agent prompts/roles, adapter templates, and generated copies remain operational source artifacts, not independently translated instructions. Their purpose and use are explained by the bilingual guides.'
+      : 'Este índice cubre documentación para lectores: políticas raíz, todo Markdown de `docs/`, guía del registro de roles y README del salto Angular. Los archivos operativos `SKILL.md`, prompts y roles de agentes, plantillas de adaptadores y copias generadas conservan sus instrucciones canónicas; no se convierten en instrucciones independientes traducidas. Las guías bilingües explican su uso.';
     const rows = documentationFiles().filter(item => item !== 'docs/README.md').map(item => {
       const counterpart = spanish(item);
       const exists = fs.existsSync(path.join(root, counterpart));

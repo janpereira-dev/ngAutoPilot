@@ -152,8 +152,6 @@ En este checkout, `doctor` muestra **36 packs y 10 adaptadores**. Ejecuta `docto
 
 Identificadores: `claude`, `codex`, `copilot`, `cursor`, `gemini`, `generic`, `hermes`, `openclaw`, `opencode`, `pi`. Nativo, adaptado, experimental y no verificado son estados distintos. [Matriz de instalación](docs/agent-installation-matrix.es.md).
 
-El expediente OpenAI de esta rama contiene **solo skills**, **no se ha enviado** y **no está verificado por OpenAI**. Las declaraciones humanas siguen siendo acciones humanas. Ejecuta `npm run openai:validate` y `npm run openai:pack` para el paquete actual. [Límites de publicación](docs/openai-marketplace-release.es.md).
-
 ## 📚 Elige el siguiente capítulo
 
 ![Tres rutas de lectura: primer uso, trabajo diario y mantenimiento o contribución.](assets/reading-routes.es.svg)
@@ -168,7 +166,7 @@ El expediente OpenAI de esta rama contiene **solo skills**, **no se ha enviado**
 | Mantener los archivos instalados | [Actualización](docs/updating.es.md), [desinstalación](docs/uninstalling.es.md) |
 | Entender roles y reglas | [Roles](docs/agents-and-subagents.es.md), [prompts y guardrails](docs/prompts-and-guardrails.es.md) |
 | Registrar el servidor MCP separado | [MCP y ChatGPT](docs/mcp-and-chatgpt.es.md) |
-| Contribuir o publicar | [Contribución](CONTRIBUTING.es.md), [mantenimiento](docs/maintainer-guide.es.md), [lista de publicación](docs/release-checklist.es.md) |
+| Contribuir | [Contribución](CONTRIBUTING.es.md) |
 
 **Todas las guías, registros históricos y estado de traducción:** [mapa en inglés](docs/README.md) · [mapa en español](docs/README.es.md).
 
@@ -188,7 +186,7 @@ npm run npx-skills:validate
 npm run consistency:validate
 ```
 
-La [lista de publicación](docs/release-checklist.es.md) cubre la validación y el empaquetado completos. Estos comandos pueden regenerar archivos: revisa los cambios. Las comprobaciones locales no demuestran publicación ni aprobación de revisión.
+Ejecuta `npm run release:validate` para el procedimiento completo de validación y empaquetado. Estos comandos pueden regenerar archivos: revisa los cambios. Las comprobaciones locales no demuestran publicación ni aprobación de revisión.
 
 ## Licencia y comunidad
 
@@ -196,4 +194,4 @@ MIT · [Licencia](LICENSE) · [Avisos de seguridad](SECURITY.es.md) · [Código 
 
 ## Ruta de release y publicación
 
-[Tareas de release y publicación 0.11.2](docs/publication-plan.es.md) · [Plataforma](docs/capability-platform.es.md) · [Exportaciones nativas](docs/adapter-maintenance.es.md) · [Transiciones seguras](docs/pack-transitions.es.md)
+[Plataforma](docs/capability-platform.es.md) · [Exportaciones nativas](docs/adapter-maintenance.es.md) · [Transiciones seguras](docs/pack-transitions.es.md)

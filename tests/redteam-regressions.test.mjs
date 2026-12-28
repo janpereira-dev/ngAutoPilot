@@ -3,15 +3,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import test from 'node:test';
 
 import { applyPlan, uninstall, backup, restore, verifyInstall, loadManifest } from '../adapters/_shared/installer.mjs';
 import { syncNpxSkills, NPX_PUBLIC_SKILL_IDS } from '../lib/npx-skills.mjs';
 import { renderPortableSkill } from '../lib/agent-plugins/portable-skill.mjs';
 import { createPluginArchives } from '../lib/agent-plugins/archive.mjs';
-import { scanCandidateSecurity } from '../skill-lab/lib/candidate-security.mjs';
-import { runAgenticGate } from '../skill-lab/lib/agentic-gate.mjs';
+import { scanCandidateSecurity } from '../lib/candidate-security.mjs';
 import { createRootGuard, safeWriteFile } from '../adapters/_shared/safe-fs.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..');
@@ -175,45 +173,4 @@ test('R6: restore API refuses implicit destinations, wrong scope and malformed f
     assert.equal(restore(saved, plan.installRoot).ok, false);
     assert.equal(verifyInstall(plan).ok, true);
   }
-});
-
-test('R8: agentic gate refuses missing candidates even when evidence declares success', t => {
-  const dir = fixture(t);
-  const previousCwd = process.cwd();
-  try {
-    process.chdir(dir);
-    const runRoot = path.join(dir, 'skill-lab/runs/example');
-    const candidate = 'skill-lab/runs/example/optimization/candidate.SKILL.md';
-    json(path.join(runRoot, 'agentic/codex/evidence.json'), { harness: 'codex', passed: true, candidate, candidateHash: null, regressions: [] });
-    const result = runAgenticGate({ runRoot, harness: 'codex' });
-    assert.equal(result.passed, false);
-    assert.equal(result.status, 'AGENTIC_GATE_FAILED');
-  } finally { process.chdir(previousCwd); }
-});
-
-test('R8: valid candidate evidence passes while malformed evidence and non-file candidates fail', t => {
-  const dir = fixture(t);
-  const previousCwd = process.cwd();
-  try {
-    process.chdir(dir);
-    const runRoot = path.join(dir, 'skill-lab/runs/example');
-    const candidate = 'skill-lab/runs/example/optimization/candidate.SKILL.md';
-    const candidatePath = path.join(dir, candidate);
-    const evidencePath = path.join(runRoot, 'agentic/codex/evidence.json');
-    const content = '# Public candidate\n';
-    put(candidatePath, content);
-    const evidence = { harness: 'codex', passed: true, candidate, candidateHash: createHash('sha256').update(content).digest('hex'), regressions: [] };
-    json(evidencePath, evidence);
-    assert.equal(runAgenticGate({ runRoot, harness: 'codex' }).passed, true);
-    for (const invalid of [null, [], { ...evidence, regressions: {} }, { ...evidence, candidateHash: null }]) {
-      json(evidencePath, invalid);
-      assert.equal(runAgenticGate({ runRoot, harness: 'codex' }).passed, false);
-    }
-    put(evidencePath, '{');
-    assert.equal(runAgenticGate({ runRoot, harness: 'codex' }).passed, false);
-    json(evidencePath, evidence);
-    fs.unlinkSync(candidatePath);
-    fs.mkdirSync(candidatePath);
-    assert.equal(runAgenticGate({ runRoot, harness: 'codex' }).passed, false);
-  } finally { process.chdir(previousCwd); }
 });

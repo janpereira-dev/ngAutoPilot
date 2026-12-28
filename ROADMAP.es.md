@@ -32,4 +32,4 @@ La presencia de estas guías no demuestra que todas las APIs estén disponibles 
 - Preferir skills pequeñas para ejecución; las guías generales sirven de marco.
 - Mantener documentación inglesa y española con el mismo alcance y límites.
 
-[Versiones Angular](docs/angular-version-support.es.md) · [Lista de publicación](docs/release-checklist.es.md).
+[Versiones Angular](docs/angular-version-support.es.md).

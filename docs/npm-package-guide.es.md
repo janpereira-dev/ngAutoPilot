@@ -33,7 +33,7 @@ npm run release:validate
 npm pack --dry-run --json
 ```
 
-La lista `package.json#files` determina el contenido. Confirma `bin/`, `lib/`, `mcp/`, `skills/`, `packs/`, `adapters/`, `agent-plugins/`, `docs/` y metadatos de release. No debe incluir `skill-lab/`. Comprueba también las ediciones inglesas y españolas de la documentación pública.
+La lista `package.json#files` determina el contenido. Confirma `bin/`, `lib/`, `mcp/`, `skills/`, `packs/`, `adapters/`, `agent-plugins/`, `docs/` y metadatos de release. No debe incluir tests ni artefactos locales. Comprueba también las ediciones inglesas y españolas de la documentación pública.
 
 Para una comprobación E2E local, crea el tarball fuera de los fixtures, instálalo en un proyecto temporal y ejecuta `npm exec -- ngautopilot doctor` desde ese proyecto. No añadas tarballs ni `node_modules/` a Git.
 

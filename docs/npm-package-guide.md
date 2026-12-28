@@ -33,7 +33,7 @@ npm run release:validate
 npm pack --dry-run --json
 ```
 
-The `package.json#files` allowlist controls the result. Confirm the JSON includes `bin/`, `lib/`, `mcp/`, `skills/`, `packs/`, `adapters/`, `agent-plugins/`, `docs/`, and release metadata. It must not include `skill-lab/`.
+The `package.json#files` allowlist controls the result. Confirm the JSON includes `bin/`, `lib/`, `mcp/`, `skills/`, `packs/`, `adapters/`, `agent-plugins/`, `docs/`, and release metadata. It must not include tests or local artifacts.
 
 For an end-to-end local check, create the tarball outside fixture directories, install it in a temporary project, and run `npm exec -- ngautopilot doctor` there. Do not commit tarballs or `node_modules/`. Inspect both public documentation editions in the archive.
 

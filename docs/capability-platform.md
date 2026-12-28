@@ -89,9 +89,8 @@ The `ngautopilot-tools` MCP is read-only. It exposes:
   tools.
 
 `catalog.quality` intentionally does **not** claim that prose has semantic
-value. It is a structural signal only. Promotion of guidance requires the
-Skill Lab benchmark/adversarial evidence and human review described in
-[`skill-lab/README.md`](../skill-lab/README.md).
+value. It is a structural signal only. Promotion of guidance requires human
+review and targeted validation evidence.
 
 ## Adapter And Distribution Truth
 
@@ -101,8 +100,8 @@ export-only statuses are not interchangeable; a manifest is not proof that a
 third-party marketplace has accepted a submission.
 
 The repository currently contains marketplace manifests for Claude and Codex,
-an OpenAI skills-only package source manifest, and adapters for Copilot,
-Cursor, Gemini, Hermes, OpenClaw, OpenCode, Pi, and generic Markdown clients.
+a Pi package surface, and adapters for Copilot, Cursor, Gemini, Hermes,
+OpenClaw, OpenCode, Pi, and generic Markdown clients.
 Use the adapter status before representing a client as published or verified.
 
 ## Local Research Intake
@@ -116,7 +115,7 @@ source becomes a public skill, fixture, benchmark, or documentation claim:
 2. record the origin, date, license/permission, and the exact public claim it
    supports in a reviewed public artifact;
 3. add deterministic tests or fixtures that contain only sanitized material;
-4. run the security, catalog, distribution, and relevant Skill Lab gates.
+4. run the security, catalog, distribution, and relevant validation gates.
 
 ## Adding Angular 23 And Later
 

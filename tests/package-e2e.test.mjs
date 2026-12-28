@@ -48,7 +48,7 @@ test('packed npm artifact installs Codex files into discoverable paths and serve
   assert.ok(fs.existsSync(path.join(projectDirectory, 'node_modules', '.bin', binName)), 'installed package must expose the ngautopilot binary');
   assert.ok(fs.existsSync(mcpEntry), 'packed root MCP entry point is missing');
   assert.ok(fs.existsSync(openApiContract), 'packed OpenAPI contract is missing');
-  for (const relative of ['README.es.md', 'assets/first-run.svg', 'assets/first-run.es.svg', 'config/publication-targets.json']) {
+  for (const relative of ['README.es.md', 'assets/first-run.svg', 'assets/first-run.es.svg']) {
     assert.ok(fs.existsSync(path.join(installedPackage, relative)), `packed public resource missing: ${relative}`);
   }
 
