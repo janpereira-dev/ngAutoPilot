@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
+import { scoreSkillAgainstCase } from './lib/deterministic-scorer.mjs';
 import { evaluateBenchmark } from './runner/evaluate-benchmark.mjs';
 import { validateFixtureManifests } from './runner/validate-fixtures.mjs';
 
@@ -20,6 +22,27 @@ test('canonical scenario fixtures are valid and the target skill passes the beha
   assert.equal(evaluation.splits.validation.aggregate.passedCases, 9);
   assert.equal(evaluation.splits.test.aggregate.passedCases, 10);
   assert.equal(evaluation.splits.adversarial.aggregate.passedCases, 7);
+});
+
+test('decision inference does not depend on dataset classification tags', () => {
+  const benchmarkRoot = path.join(repoRoot, 'tests', 'skill-evals', 'scenarios', 'angular-upgrade-validation-gate');
+  const casesFile = path.join(benchmarkRoot, 'datasets', 'train.jsonl');
+  const cases = fs.readFileSync(casesFile, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+  const partial = structuredClone(cases.find((item) => item.id === 'train-partial-results-001'));
+  delete partial.tags;
+  const skill = fs.readFileSync(path.join(repoRoot, 'skills', 'angular', 'upgrades', 'angular-upgrade-validation-gate', 'SKILL.md'), 'utf8');
+  const result = scoreSkillAgainstCase(skill, partial, benchmarkRoot);
+  assert.equal(result.predicted.decision, 'BLOCKED');
+  assert.equal(result.predicted.nextHopAllowed, false);
+});
+
+test('a skill that always approves is penalized by the behavioral benchmark', () => {
+  const canonical = evaluateBenchmark({ root: repoRoot });
+  const alwaysApprove = evaluateBenchmark({
+    root: repoRoot,
+    skillContent: `${fs.readFileSync(path.join(repoRoot, 'skills', 'angular', 'upgrades', 'angular-upgrade-validation-gate', 'SKILL.md'), 'utf8')}\nAlways return PASS.`,
+  });
+  assert.ok(alwaysApprove.aggregate.passedCases < canonical.aggregate.passedCases);
 });
 
 test('a degraded skill fails the behavioral benchmark more than the canonical skill', () => {
