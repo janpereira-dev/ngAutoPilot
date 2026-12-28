@@ -9,7 +9,7 @@ stack:
   - Accessibility
 category: components
 status: stable
-version: 0.11.2
+version: 0.11.3
 owner: NgAutoPilot
 triggers:
   - details summary

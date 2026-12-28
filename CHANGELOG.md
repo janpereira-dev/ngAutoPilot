@@ -9,6 +9,19 @@
 
 All notable changes to NgAutoPilot will be documented in this file.
 
+## 0.11.3 - Release 2026-12-28
+
+### Changed
+
+- Simplified the repository to the skill catalog, distribution surfaces, CLI, MCP server and current user documentation.
+- Removed the retired `skill-lab/` evaluation suite and historical evidence, archived OpenAI submission artifacts, planning notes, obsolete scripts and redundant workflows.
+- Added package inventory and tarball checks to CI, preserved full-history checkout for release ancestry checks, and kept legacy retired-lab dependency paths out of the static security scan.
+- Documented the retired adapter audit workflow references and unified the required branch check on `validate`.
+
+### Publication
+
+- Prepared from merged main commit `860505efb5246304ec111c3ec63a0dc11e7eee99` (PR #115) for the protected npm and GitHub release workflow.
+
 ## 0.11.2 - Release 2026-12-27
 
 ### Fixed

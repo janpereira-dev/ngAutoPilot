@@ -7,7 +7,7 @@ stack:
   - Angular
 category: migration
 status: stable
-version: 0.11.2
+version: 0.11.3
 owner: NgAutoPilot
 triggers:
   - routing migration

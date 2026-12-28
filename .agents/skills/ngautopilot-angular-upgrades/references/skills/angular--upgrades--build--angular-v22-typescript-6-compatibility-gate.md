@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: build
 status: stable
-version: 0.11.2
+version: 0.11.3
 owner: NgAutoPilot
 triggers:
   - TypeScript 6

@@ -6,7 +6,7 @@ stack:
   - Angular
 category: docs
 status: stable
-version: 0.11.2
+version: 0.11.3
 owner: NgAutoPilot
 triggers:
   - upgrade report

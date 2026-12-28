@@ -4,7 +4,7 @@ description: Uses read-only NgAutoPilot MCP tools to inspect catalog skills, con
 license: MIT
 metadata:
   ngautopilot-id: "tools.read-only-mcp"
-  ngautopilot-version: "0.11.2"
+  ngautopilot-version: "0.11.3"
 ---
 
 Use the ngautopilot MCP server for repository inspection. Tools do not modify repository files, dependencies, or Git state.

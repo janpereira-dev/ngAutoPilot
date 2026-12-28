@@ -9,6 +9,19 @@
 
 Este archivo documenta los cambios destacados de NgAutoPilot.
 
+## 0.11.3 - Release 2026-12-28
+
+### Cambios
+
+- Se simplifica el repositorio al catálogo de skills, superficies de distribución, CLI, servidor MCP y documentación vigente para usuarios.
+- Se retiran el laboratorio `skill-lab/` y sus evidencias históricas, los expedientes OpenAI archivados, notas de planificación, scripts obsoletos y workflows redundantes.
+- Se añaden comprobaciones de inventario y tarball a CI, se conserva el checkout con historia completa para verificar la ascendencia del release y el escáner estático mantiene excluidas las rutas locales de dependencias del laboratorio retirado.
+- Se actualizan las referencias documentales de la auditoría de adaptadores y se unifica el check requerido de rama en `validate`.
+
+### Publicación
+
+- Preparado desde el commit integrado en main `860505efb5246304ec111c3ec63a0dc11e7eee99` (PR #115) para el workflow protegido de npm y GitHub.
+
 ## 0.11.2 - Release 2026-12-27
 
 ### Corregido
