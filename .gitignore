@@ -10,6 +10,7 @@ pi-session-*.html
 .codegraph/
 
 scripts/__pycache__/
+tests/skill-evals/.runs/
 # Local-only research input. Never commit, package, or automatically ingest it.
 /info/
 
