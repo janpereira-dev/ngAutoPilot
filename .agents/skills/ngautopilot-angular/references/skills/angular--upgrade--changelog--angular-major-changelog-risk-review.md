@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: changelog
 status: stable
-version: 0.11.3
+version: 0.11.4
 owner: NgAutoPilot
 triggers:
   - Angular changelog review

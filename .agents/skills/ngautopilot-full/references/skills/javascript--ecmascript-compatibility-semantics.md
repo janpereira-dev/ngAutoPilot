@@ -7,7 +7,7 @@ stack:
   - ECMAScript
 category: compatibility
 status: stable
-version: 0.11.3
+version: 0.11.4
 owner: NgAutoPilot
 triggers:
   - ECMAScript compatibility

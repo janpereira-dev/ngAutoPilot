@@ -42,7 +42,7 @@ const skills = skillFiles
 const catalog = {
   name: 'NgAutoPilot',
   description: 'Agnostic micro-skills for Angular, TypeScript and JavaScript development.',
-  version: '0.11.3',
+  version: '0.11.4',
   skills,
 };
 

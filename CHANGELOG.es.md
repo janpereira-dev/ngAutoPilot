@@ -9,6 +9,18 @@
 
 Este archivo documenta los cambios destacados de NgAutoPilot.
 
+## 0.11.4 - Release 2026-12-28
+
+### Añadido
+
+- Se restaura una base mínima de evaluación determinista de skills en `tests/skill-evals/`: el benchmark de 38 casos `angular-upgrade-validation-gate`, validación de fixtures, compuertas y regresiones, casos adversariales y runner.
+- Se restaura un canario dinámico de seguridad de dependencias que compara `lodash@4.17.20` vulnerable con `lodash@4.18.1` corregida en fixtures aislados.
+- Se añade el script `skill-evals:validate`; las evaluaciones quedan fuera del paquete npm.
+
+### Publicación
+
+- Preparado desde el commit integrado en main `eb4c4733adf3bc1b692878643d62bd493473c9d3` (PR #117) para el workflow protegido de npm y GitHub.
+
 ## 0.11.3 - Release 2026-12-28
 
 ### Cambios

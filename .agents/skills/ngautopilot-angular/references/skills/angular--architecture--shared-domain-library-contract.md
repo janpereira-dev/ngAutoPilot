@@ -9,7 +9,7 @@ stack:
   - Nx
 category: architecture
 status: stable
-version: 0.11.3
+version: 0.11.4
 owner: NgAutoPilot
 triggers:
   - shared domain
