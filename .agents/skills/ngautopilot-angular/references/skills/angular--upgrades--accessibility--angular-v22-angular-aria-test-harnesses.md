@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: accessibility
 status: stable
-version: 0.11.3
+version: 0.11.4
 owner: NgAutoPilot
 triggers:
   - Angular Aria harness

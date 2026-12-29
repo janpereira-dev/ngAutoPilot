@@ -8,7 +8,7 @@ stack:
   - TypeScript
 category: resources
 status: stable
-version: 0.11.3
+version: 0.11.4
 owner: NgAutoPilot
 triggers:
   - resource API

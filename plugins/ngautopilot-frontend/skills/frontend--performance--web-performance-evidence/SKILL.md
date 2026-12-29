@@ -8,7 +8,7 @@ stack:
   - JavaScript
 category: performance
 status: stable
-version: 0.11.3
+version: 0.11.4
 owner: NgAutoPilot
 triggers:
   - core web vitals
